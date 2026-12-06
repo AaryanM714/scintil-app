@@ -30,7 +30,7 @@ Every day you play adds a star. Earn sparks, level up, and your sky grows richer
 
 SIMPLE AND KIND
 Relaxed mode gives you more time and no penalties. Reduce motion is built in.
-Free with optional ads. Scintil Pro removes ads.
+Free to play, with 3 practice rounds a day. Scintil Pro is a one-time purchase for unlimited practice.
 
 Scintil is for fun. It is not a medical product and does not measure intelligence.
 

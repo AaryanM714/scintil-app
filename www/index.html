@@ -548,17 +548,16 @@ h2.sect{margin-top:28px}
         <p class="sub" id="proSub">Play without interruptions.</p>
         <div id="proBuy">
           <div class="plans" id="plans">
-            <button class="plan" data-p="m"><div class="p tnum">$3.99<small>/mo</small></div><div class="s">Billed monthly</div></button>
-            <button class="plan on" data-p="y"><em>Save 48%</em><div class="p tnum">$24.99<small>/yr</small></div><div class="s">About $2.08 a month</div></button>
+            <div class="plan on" style="grid-column:1/-1;text-align:left"><em>One time</em><div class="p tnum" id="proPrice">$2.99</div><div class="s">Pay once. Yours forever. No subscription.</div></div>
           </div>
         </div>
         <ul class="perks" id="perks">
-          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>No ads at all.</b> No banners, no video breaks.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Unlimited practice rounds.</b> Free players watch a short ad per round.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Free pattern replay in Echo.</b> Free players watch an ad for it.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>No ads, ever.</b> If Scintil adds ads later, Pro stays ad-free.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Unlimited practice rounds.</b> Free players get 3 a day.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pattern replays in Echo.</b> Free players get 3 a day.</span></li>
         </ul>
         <div style="margin-top:18px" id="proAct"></div>
-        <p class="fine">Prototype pricing, not final. The free trial and purchase here are a demo and charge nothing. Scintil is for fun and is not a medical product.</p>
+        <p class="fine" id="proFine">Scintil is for fun and is not a medical product.</p>
       </section>
     </main>
 
@@ -792,6 +791,16 @@ function applyTheme(){
 }
 function applySettings(){document.body.classList.toggle('rm',!!S.set.reduce);applyTheme()}
 var CAP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),NP=CAP?(Capacitor.Plugins||{}):{};
+var PRO_ID='com.mahasoul.scintil.pro',PRICE='';
+function IAP(){return NP&&NP.NativePurchases}
+function buyPro(){var n=IAP();if(!n)return Promise.reject();return n.purchaseProduct({productIdentifier:PRO_ID,productType:'inapp',quantity:1}).then(function(r){return !!(r&&(r.transactionId||r.productIdentifier))})}
+function ownsPro(){var n=IAP();if(!n)return Promise.resolve(false);return n.getPurchases({productType:'inapp'}).then(function(r){return ((r&&r.purchases)||[]).some(function(x){return x.productIdentifier===PRO_ID&&!!x.transactionId})}).catch(function(){return null})}
+function restorePro(){var n=IAP();if(!n)return Promise.reject();return n.restorePurchases().then(ownsPro).then(function(v){return v===true})}
+function syncPro(){
+  if(!CAP||!IAP())return;
+  IAP().getProduct({productIdentifier:PRO_ID,productType:'inapp'}).then(function(r){if(r&&r.product&&r.product.priceString){PRICE=r.product.priceString;renderPro()}}).catch(function(){});
+  ownsPro().then(function(v){if(v===null)return;if(v!==S.pro){S.pro=v;save();render()}});
+}
 function buzz(ms){try{if(!S.set.haptics)return;if(CAP&&NP.Haptics){NP.Haptics.impact({style:ms>=30?'MEDIUM':'LIGHT'});return}if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function setReminder(on){
   if(!CAP||!NP.LocalNotifications)return Promise.resolve(false);
@@ -886,7 +895,7 @@ function renderToday(){
   if($('#views').classList.contains('enter')){var bi=$('#hero .lvbar i');if(bi){var w0=bi.style.width;bi.style.width='0%';requestAnimationFrame(function(){requestAnimationFrame(function(){bi.style.width=w0})})}}
 }
 function renderGames(){
-  $('#gamesSub').textContent=S.pro?'Practice as much as you like. No ads.':'Practice rounds start after a short ad. They earn no sparks.';
+  $('#gamesSub').textContent=S.pro?'Practice as much as you like.':(CAP?'3 free practice rounds a day. They earn no sparks.':'Practice rounds start after a short ad. They earn no sparks.');
   var nd=(S.deck||[]).length,decks=[['mixed','Mixed'],['Words','Words'],['SAT','SAT vocab'],['Science','Science'],['Bio','Biology'],['Psych','Psychology'],['History','US history'],['World','World'],['Maths','Maths']],ndue=dueCards().length;
   var deckHTML='<div class="decks"><small>Study decks for Recall. Free, no ads, no sparks.</small><div class="dchips">'+(ndue?'<button class="dchip mine" data-d="due">Review due ('+ndue+')</button>':'')+decks.map(function(d){return '<button class="dchip" data-d="'+d[0]+'">'+d[1]+'</button>'}).join('')+'<button class="dchip mine" data-d="mine">My cards'+(nd?' ('+nd+')':'')+'</button><button class="dchip edit" id="deckEdit">'+(nd?'Edit my cards':'Add my own cards')+'</button></div></div>';
   $('#gamesList').innerHTML=POOL.map(function(g){
@@ -981,20 +990,27 @@ function renderStats(){
 function renderPro(){
   var p=S.pro;
   $('#proTitle').textContent=p?'You are Pro':'Scintil Pro';
-  $('#proSub').textContent=p?'Ads are off and practice is unlimited.':'Play without interruptions.';
+  $('#proSub').textContent=p?'Thank you. Practice is unlimited.':'One purchase, yours forever.';
   $('#proBuy').hidden=p;
-  $$('#plans .plan').forEach(function(b){b.classList.toggle('on',b.dataset.p===S.plan);b.onclick=function(){S.plan=b.dataset.p;save();renderPro()}});
-  $('#proAct').innerHTML=p?'<button class="btn ghost" id="proOff">Switch back to Free (demo)</button>':
-    '<button class="btn glint" id="proOn">Start 7-day free trial<small>Then '+(S.plan==='y'?'$24.99 a year':'$3.99 a month')+'. Cancel anytime. Demo only.</small></button>';
-  if(p)$('#proOff').onclick=function(){S.pro=false;save();render();toast('Back on Free. Ads are on.')};
-  else $('#proOn').onclick=function(){S.pro=true;save();render();toast('Pro on. Ads removed.')};
+  if(CAP&&PRICE)$('#proPrice').textContent=PRICE;
+  $('#proAct').innerHTML=p?(CAP?'':'<button class="btn ghost" id="proOff">Switch back to Free (demo)</button>'):
+    '<button class="btn glint" id="proOn">Unlock Pro'+(CAP&&PRICE?' for '+PRICE:'')+'<small>One-time purchase. '+(CAP?'':'Demo only. ')+'No subscription.</small></button>'+(CAP?'<button class="btn ghost" id="proRest" style="margin-top:10px;background:var(--paper)">Restore purchase</button>':'');
+  if(p&&!CAP)$('#proOff').onclick=function(){S.pro=false;save();render();toast('Back on Free.')};
+  if(!p){
+    $('#proOn').onclick=function(){
+      if(!CAP){S.pro=true;save();render();toast('Pro on (demo).');return}
+      var b=this;b.disabled=true;
+      buyPro().then(function(ok){b.disabled=false;if(ok){S.pro=true;save();render();toast('Pro unlocked. Thank you!')}}).catch(function(){b.disabled=false;toast('The purchase did not go through. You were not charged.')});
+    };
+    if(CAP)$('#proRest').onclick=function(){restorePro().then(function(ok){if(ok){S.pro=true;save();render();toast('Pro restored.')}else toast('No earlier purchase found for this Apple ID.')}).catch(function(){toast('Could not restore right now. Try again later.')})};
+  }
 }
 function render(){
   var st=effStreak();
   $('#streakChip').innerHTML=spark('on')+'<span>'+st+(st===1?' day':' days')+'</span>';
   $('#streakChip').setAttribute('aria-label','Streak: '+st+(st===1?' day':' days'));
   $('#proChip').hidden=!S.pro;
-  $('#banner').hidden=S.pro||$('#v-pro').classList.contains('on');
+  $('#banner').hidden=CAP||S.pro||$('#v-pro').classList.contains('on');
   renderToday();renderGames();renderStats();renderPro();
 }
 $('#resetBtn').onclick=function(){openSettings()};
@@ -1058,8 +1074,15 @@ function showInterstitial(done){
   $('#iX').onclick=end;
   $('#iRm').onclick=function(){clearInterval(t);el.hidden=true;show('pro')};
 }
+function freeUse(kind){var k=dayKey();if(S.fuDay!==k){S.fuDay=k;S.fu={}}S.fu=S.fu||{};var n=S.fu[kind]||0;if(n>=3)return false;S.fu[kind]=n+1;save();return true}
 function showRewarded(label,onReward){
   if(S.pro){onReward();return}
+  if(CAP){
+    var kind=/replay/i.test(label)?'rp':'pr';
+    if(freeUse(kind)){onReward()}
+    else{toast('You used today\u2019s 3 free '+(kind==='rp'?'replays':'practice rounds')+'. Pro makes them unlimited.');show('pro')}
+    return;
+  }
   var el=$('#rew'),n=4,got=false;el.hidden=false;
   el.innerHTML='<div class="adtop"><span>Rewarded ad · prototype</span><button class="xbtn" id="rX">Skip ad</button></div><div class="adcard"><div class="art2">WATCH<br>TO<br>UNLOCK</div><div class="tx"><b>'+label+'</b><br>You get the reward when the timer ends. Leaving early gives nothing.</div></div><div class="prog"><i id="rP" style="transition:width 4s linear"></i></div><button class="btn glint" id="rGo" disabled>Reward in <span id="rN">4</span></button>';
   setTimeout(function(){var p=$('#rP');if(p)p.style.width='100%'},30);
@@ -1210,7 +1233,7 @@ function openResult(g,fresh,res){
 function closeResult(){
   $('#sheet').hidden=true;document.body.style.pointerEvents='none';setTimeout(function(){document.body.style.pointerEvents=''},450);
   var wasFresh=G&&G.over&&G.mode==='daily';leave();show('today');
-  if(wasFresh&&!S.pro&&setDone()&&finishedCount%2===0&&S.plays>=5&&Date.now()-lastAd>150000&&adsToday()<3)setTimeout(function(){if(G||!$('#game').hidden||!$('#sheet').hidden)return;showInterstitial()},350);
+  if(!CAP&&wasFresh&&!S.pro&&setDone()&&finishedCount%2===0&&S.plays>=5&&Date.now()-lastAd>150000&&adsToday()<3)setTimeout(function(){if(G||!$('#game').hidden||!$('#sheet').hidden)return;showInterstitial()},350);
 }
 function chk(str){var h=2166136261;str='scintil7|'+str;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function challengeLink(){
@@ -1821,6 +1844,7 @@ document.addEventListener('keydown',function(e){
   }catch(e){}
 })();
 applySettings();
+syncPro();
 loadDict();
 enterAnim();
 render();
