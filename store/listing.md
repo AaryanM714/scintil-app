@@ -35,10 +35,10 @@ Free with optional ads. Scintil Pro removes ads.
 Scintil is for fun. It is not a medical product and does not measure intelligence.
 
 **What's New (1.0):** First release.
-**Support URL:** https://aaryanmaharaj.github.io/scintil-app/   (replace with the real Pages URL)
-**Privacy Policy URL:** https://aaryanmaharaj.github.io/scintil-app/privacy.html   (replace with the real Pages URL)
+**Support URL:** https://aaryanm714.github.io/scintil-app/   (replace with the real Pages URL)
+**Privacy Policy URL:** https://aaryanm714.github.io/scintil-app/privacy.html   (replace with the real Pages URL)
 **Copyright:** 2026 Aaryan Maharaj
-**Version:** 1.0   **Bundle ID:** com.aaryan.scintil
+**Version:** 1.0   **Bundle ID:** com.mahasoul.scintil
 
 ## Age rating questionnaire
 All "None": no violence, sexual content, profanity, horror, gambling, mature themes, medical info, contests. Unrestricted web access: No. Expected rating: 4+.
