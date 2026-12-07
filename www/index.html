@@ -22,7 +22,6 @@
   --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
   color-scheme:light;
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:#E7EAEE;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -739,7 +738,7 @@ var THEMES=[{id:'amber',name:'Amber',c:'#FFB800',lv:1},{id:'ice',name:'Ice',c:'#
 var POOL=['echo','grid','pairs','sprint','odd','recall','pattern'];
 function fresh(){
   return {v:3,pro:false,streak:0,best:0,last:null,shields:1,fullDays:0,onboarded:false,seen:{},name:'',theme:'amber',xp:0,
-    set:{sound:true,haptics:true,reduce:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),relaxed:false,remind:false},
+    set:{sound:true,haptics:true,reduce:false,relaxed:false,remind:false},
     days:{},log:{},bests:{echo:0,grid:0,pairs:0,sprint:0,odd:0,recall:0,pattern:0},recent:{echo:[],grid:[],pairs:[],sprint:[],odd:[],recall:[],pattern:[]},
     plays:0,plan:'y',chal:null,base:{echo:[],grid:[],pairs:[],sprint:[],odd:[],recall:[],pattern:[]},xpd:{},fd:{},deck:[],dm:{},cs:{},sd:{},rc:{},fl:[],wk:{},shapes:[],adDay:'',adCount:0};
 }
@@ -810,7 +809,7 @@ function applyTheme(){
   if(L.i+1<t.lv)t=THEMES[0];
   document.documentElement.style.setProperty('--glint',t.c);
 }
-function applySettings(){if(S.set.music===undefined)S.set.music=true;document.body.classList.toggle('rm',!!S.set.reduce);applyTheme();try{Amb.sync()}catch(e){}}
+function applySettings(){if(S.set.music===undefined)S.set.music=true;if(S.set.rmv!==2){S.set.rmv=2;S.set.reduce=false;try{save()}catch(e){}}document.body.classList.toggle('rm',!!S.set.reduce);applyTheme();try{Amb.sync()}catch(e){}}
 var CAP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),NP=CAP?(Capacitor.Plugins||{}):{};
 var PRO_ID='com.mahasoul.scintil.pro',PRICE='';
 function IAP(){return NP&&NP.NativePurchases}
