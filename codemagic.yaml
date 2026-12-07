@@ -22,12 +22,6 @@ workflows:
           cd ios/App && agvtool new-version -all $BUILD_NUMBER
       - name: Apply signing
         script: xcode-project use-profiles
-      - name: Diagnose Xcode project
-        script: |
-          cd ios/App
-          xcodebuild -resolvePackageDependencies -project App.xcodeproj -scheme App 2>&1 | tail -40 || true
-          xcodebuild -project App.xcodeproj -scheme App -showBuildSettings 2>&1 | tail -40 || true
-        ignore_failure: true
       - name: Build ipa
         script: |
           xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
@@ -36,4 +30,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false
