@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scintil</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
@@ -28,6 +28,7 @@ body{background:#E7EAEE;color:var(--ink);font-family:var(--body);font-size:16px;
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tnum{font-variant-numeric:tabular-nums}
+.ropt.ok::after{content:'\2713';float:right;font-weight:700}.ropt.no::after{content:'\2715';float:right;font-weight:700}
 </style>
 <style>
 /* ---- Scintil additions ---- */
@@ -572,7 +573,7 @@ h2.sect{margin-top:28px}
           </div>
         </div>
         <ul class="perks" id="perks">
-          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Ad-free for good.</b> If ads ever come to Scintil, Pro stays without them.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>No ads, ever.</b> Pro keeps Scintil free of them for good.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Unlimited practice rounds.</b> Free players get 3 a day.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pattern replays in Echo.</b> Free players get 3 a day.</span></li>
         </ul>
@@ -894,12 +895,12 @@ function renderToday(){
   $('#dayDate').textContent=dn[now.getDay()]+', '+mo[now.getMonth()]+' '+now.getDate()+'';
   var L=lvl(S.xp),nt=THEMES.filter(function(t){return t.lv===L.i+2})[0],wp=weekPlayed(),st=effStreak();
   var l14=function(i){return act(dayKey(addDays(-(14-i))))};
-  var ht=n===0?(S.last===dayKey()?'Streak kept for today':(st?'Play a game to keep your streak':'Play a game to start a streak')):(n<3?n+' played, '+(3-n)+' more for the goal':'Daily goal done');
+  var ht=n===0?(S.last===dayKey()?'Streak kept for today':(st?'Play a game to keep your streak':'Play a game to start a streak')):(n<3?n+' played, '+(3-n)+' more for the daily goal':'Daily goal done');
   $('#hero').innerHTML='<div class="htop"><span class="hsp" id="glints">'+sparkRow(Math.min(n,3),(justLoaded&&today()[justLoaded]&&n<=3)?n-1:-1)+'</span><span class="hs">'+ht+'</span></div>'+
     '<div class="hsky">'+skyMarkup(14,l14,14,'Your last 14 days',96)+'</div>'+
     '<div class="hlv"><b>Level '+(L.i+1)+' · '+L.name+'</b><span class="tnum">'+S.xp+' sparks</span></div><div class="lvbar"><i style="width:'+Math.round(L.pct*100)+'%"></i></div>'+
     '<small>'+(L.next?(L.next-S.xp)+' sparks to '+L.nextName+(nt?'. Unlocks the '+nt.name+' color.':'.'):'Top level reached.')+'</small>'+
-    '<small>Weekly goal: '+Math.min(wp,WK_GOAL)+' of '+WK_GOAL+' days'+(wp>=WK_GOAL?', done':'')+'</small>';
+    '<small>This week: '+Math.min(wp,WK_GOAL)+' of '+WK_GOAL+' days'+(wp>=WK_GOAL?', done':'')+'</small>';
   justLoaded=null;
   var ch=S.chal&&S.chal.d===dayNum()?S.chal:null;
   var h2h='';
@@ -926,6 +927,7 @@ function renderGames(){
   $$('#gamesList [data-p]').forEach(function(b){b.onclick=function(){practice(b.dataset.p)}});
   $$('#gamesList .dchip[data-d]').forEach(function(b){b.onclick=function(){var d=b.dataset.d;if(d==='mine'&&(S.deck||[]).length<6){deckEditor();return}startGame('recall','cards',d)}});
   $('#deckEdit').onclick=deckEditor;
+  if(CAP){$('#soonList').innerHTML='';var _h=$('#soonList').previousElementSibling;if(_h)_h.hidden=true;return}
   var soon=[['Four Groups','Sort 16 words into four hidden groups.'],['Mini crossword','A 5×5 grid with a fresh set of clues daily.'],['Number path','Connect numbers in order across a grid.']];
   $('#soonList').innerHTML=soon.map(function(x){
     return '<div class="grow dim"><span class="thumb" style="background:var(--line)"></span><span class="t"><span class="n">'+x[0]+'</span><span class="d">'+x[1]+'</span></span><span class="pill soon">Soon</span></div>';
@@ -1027,7 +1029,7 @@ function renderPro(){
 }
 function render(){
   var st=effStreak();
-  $('#streakChip').innerHTML=spark('on')+'<span>'+st+(st===1?' day':' days')+'</span>';
+  $('#streakChip').innerHTML=spark('on')+'<span>'+(st?st+'-day streak':'No streak')+'</span>';
   $('#streakChip').setAttribute('aria-label','Streak: '+st+(st===1?' day':' days'));
   $('#proChip').hidden=!S.pro;
   $('#banner').hidden=CAP||S.pro||$('#v-pro').classList.contains('on');
@@ -1116,7 +1118,7 @@ function showRewarded(label,onReward){
 function practice(g){showRewarded('Watch a short ad to play a practice round',function(){startGame(g,'practice')})}
 function howto(g,go){
   var G0=GAMES[g];
-  $('#gbody').innerHTML='<div class="howto"><div class="hart" style="background:'+G0.t+'">'+ART[g]()+'</div><h2>How to play</h2><ol>'+G0.how.map(function(x){return '<li>'+x.replace('{T}',secs())+'</li>'}).join('')+'</ol>'+(g==='pairs'?'':'<button class="relaxed" id="hRel" role="switch" aria-checked="'+(S.set.relaxed?'true':'false')+'"><span><b>Relaxed pace</b><small>90 seconds, no penalties, slower Echo</small></span><i class="sw2"></i></button>')+'<button class="btn" id="hGo">Start</button></div>';
+  $('#gbody').innerHTML='<div class="howto"><div class="hart" style="background:'+G0.t+'">'+ART[g]()+'</div><h2>How to play</h2><ol>'+G0.how.map(function(x){return '<li>'+x.replace('{T}',secs())+'</li>'}).join('')+'</ol>'+(g==='pairs'||g==='recall'?'':'<button class="relaxed" id="hRel" role="switch" aria-checked="'+(S.set.relaxed?'true':'false')+'"><span><b>Relaxed pace</b><small>'+(g==='echo'?'Slower playback, no penalties':'90 seconds, no penalties')+'</small></span><i class="sw2"></i></button>')+'<button class="btn" id="hGo">Start</button></div>';
   var hr=$('#hRel');if(hr)hr.onclick=function(){S.set.relaxed=!S.set.relaxed;save();howto(g,go)};
   $('#hGo').onclick=function(){if(!G||!G.alive||G.started)return;S.seen[g]=true;save();G.started=true;go()};
 }
@@ -1238,7 +1240,7 @@ function openResult(g,fresh,res){
     '<div class="big tnum"><span id="rBig">'+(anim?'0':res.big)+'</span><small>'+res.unit+'</small></div>'+more.map(function(l){return '<div class="ln">'+l+'</div>'}).join('')+
     gainHTML+xpHTML+lvHTML+
     (daily?'<div class="gl">'+sparkRow(Math.min(n,3),(fresh&&n<=3)?n-1:-1)+'<span>'+(n>=3?'Daily goal done \u00b7 '+n+' games today':n+' of 3 for the daily goal')+'</span></div>':'')+
-    '<div class="acts"><button class="btn" id="rBack">Back to today</button>'+(all?'<button class="btn ghost" id="rCopy" style="background:var(--paper)">Share and challenge</button>':'')+'<button class="btn ghost" id="rPrac" style="background:var(--paper)">'+(cardsMode?'Study again':'Practice round'+(S.pro?'':' <small>Starts with a short ad</small>'))+'</button></div></div>';
+    '<div class="acts"><button class="btn" id="rBack">Back to today</button>'+(all?'<button class="btn ghost" id="rCopy" style="background:var(--paper)">Share and challenge</button>':'')+'<button class="btn ghost" id="rPrac" style="background:var(--paper)">'+(cardsMode?'Study again':'Practice round'+(S.pro||CAP?'':' <small>Starts with a short ad</small>'))+'</button></div></div>';
   $('#rBack').onclick=function(){closeResult()};
   $('#rPrac').onclick=function(){sh.hidden=true;if(G){G.alive=false;G=null}$('#game').hidden=true;render();if(cardsMode)startGame('recall','cards',dkn);else practice(g)};
   if(all)$('#rCopy').onclick=copyShare;
@@ -1276,7 +1278,7 @@ function copyShare(){
 function copyShare2(){
   var d=today(),set=todaySet(),nm=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),pl=set.filter(function(g){return d[g]});
   var row=set.map(function(g){return d[g]?(d[g].tier===2?'\uD83D\uDFE9':'\uD83D\uDFE8'):'\u2B1B'}).join('');
-  var txt='Scintil \u00b7 '+nm+'\n'+row+'  '+pl.length+' of '+set.length+' games'+(effStreak()?' \u00b7 '+effStreak()+'-day streak':'')+'\n'+pl.map(function(g){return GAMES[g].name+' '+d[g].share}).join(' \u00b7 ')+'\n'+(pl.some(function(g){return d[g].tier===2})?'(green = beat my average)\n':'')+'Beat me: '+challengeLink();
+  var txt='Scintil \u00b7 '+nm+'\n'+row+'  '+pl.length+' of '+set.length+' games'+(effStreak()?' \u00b7 '+effStreak()+'-day streak':'')+'\n'+pl.map(function(g){return GAMES[g].name+' '+d[g].share}).join(' \u00b7 ')+'\n'+(pl.some(function(g){return d[g].tier===2})?'(green = beat my average)\n':'')+(CAP?'':'Beat me: '+challengeLink());
   if(CAP&&NP.Share){NP.Share.share({text:txt}).catch(function(){});return}
   if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
   try{navigator.clipboard.writeText(txt).then(function(){toast('Copied. Send it to a friend.')},function(){shareBox(txt)})}catch(e){shareBox(txt)}
@@ -1335,7 +1337,7 @@ function startFocus(mins,tag){
   },250);
 }
 function finishFocus(me,mins){
-  if(me.over)return;me.over=true;me.alive=false;noiseOff();
+  if(me.over)return;me.over=true;me.alive=false;noiseOff();try{var _m=$('#modal');_m.hidden=true;_m.innerHTML=''}catch(e){}
   var t=me.day||dayKey();S.fd=S.fd||{};S.sd[t]=1;S.fl.push({k:t,m:mins,t:me.tag||''});S.fl=S.fl.slice(-30);var firstToday=!S.fd[t],gain=[],xp0=S.xp,lv0=lvl(xp0).i;
   S.fd[t]=Math.min(1440,(S.fd[t]||0)+mins);
   if(firstToday)gain.push(['Focus session',10]);
@@ -1410,7 +1412,7 @@ var Amb=(function(){
   function unlock(){
     var c=ctx();if(!c)return;
     if(c.state==='suspended'){try{c.resume()}catch(e){}}
-    if(c.state==='running'||c.state==='suspended'){setTimeout(function(){if(AC&&AC.state==='running'){sync();document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('touchend',unlock,true)}},60)}
+    if(c.state==='running'||c.state==='suspended'){setTimeout(function(){if(AC&&AC.state==='running'){if(on)stop();sync();document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('touchend',unlock,true)}},60)}
   }
   document.addEventListener('pointerdown',unlock,true);document.addEventListener('touchend',unlock,true);
   document.addEventListener('visibilitychange',function(){if(document.hidden){stop();try{AC&&AC.suspend()}catch(e){}}else{try{AC&&AC.resume()}catch(e){}setTimeout(sync,200)}});
@@ -1453,7 +1455,7 @@ function echo(){
   me.finish=done;
   pads.forEach(function(b){var hh=function(e){
     e.preventDefault();if(!accepting||!me.alive)return;inp++;var k=+b.dataset.i;buzz(12);
-    if(k===seq[idx]){light(k,220);burst(b,4);idx++;if(idx===len){accepting=false;best=len;len++;$('#eS').textContent='Clear';setTimeout(play,750)}}
+    if(k===seq[idx]){light(k,220);burst(b,4);idx++;if(idx===len){accepting=false;best=len;len++;$('#eS').textContent='Nice';setTimeout(play,750)}}
     else{accepting=false;buzz(40);light(k,500,'bad');miss()}
   };b.addEventListener('pointerdown',hh);b.addEventListener('click',function(e){if(e.detail===0)hh(e)})});
   function miss(){
@@ -1588,7 +1590,7 @@ function pairs(){
   function elapsed(){return Math.floor((Date.now()-t0)/1000)}
   function end(){
     clearInterval(tm);me.finish=null;var s=t0?elapsed():0;
-    var rate=moves<=9?'Under par.':moves<=12?'At par.':moves<=14?'Close to par.':'Over par. Par is 12 moves.';
+    var rate=moves<12?'Under par.':moves===12?'At par.':moves<=14?'Close to par.':'Over par. Par is 12 moves.';
     finishGame('pairs',{void:matched<8,score:Math.max(moves,8),big:String(moves),unit:'moves',line:moves+(moves===1?' move':' moves')+' in '+Math.floor(s/60)+':'+pad2(s%60),share:moves+(moves===1?' move':' moves')+' (par 12)',more:['Cleared in <b>'+Math.floor(s/60)+':'+pad2(s%60)+'</b>. '+rate]});
   }
   me.finish=end;
@@ -1700,8 +1702,8 @@ var DECK=[
 ];
 function parseDeck(txt){
   var out=[],seen={};
-  String(txt).split(/\r?\n/).forEach(function(l){
-    l=l.trim();if(!l)return;
+  String(txt).slice(0,60000).split(/\r?\n/).forEach(function(l){
+    l=l.slice(0,400).trim();if(!l)return;
     var m=l.match(/^(.+?)(?:\t|\s*::\s*|\s+[-–—]\s+|\s*:\s+)(.+)$/)||l.match(/^([^,]+?)\s*,\s*(.+)$/);
     if(!m)return;
     var q=m[1].trim().slice(0,60),a=m[2].trim().slice(0,120);
@@ -1884,7 +1886,7 @@ function oddGame(){
   });
   function end(){
     if(ended)return;ended=true;clearInterval(tm);me.finish=null;
-    finishGame('odd',{score:score,big:String(score),unit:'points',line:found+' found, reached level '+bestLevel,share:score+' pts',more:['<b>'+found+'</b> found, '+wrong+' wrong taps.','Reached level <b>'+bestLevel+' of 8</b>.']});
+    finishGame('odd',{score:score,big:String(score),unit:'points',line:found+' found, reached level '+bestLevel,share:score+' pts',more:['<b>'+found+'</b> found, '+wrong+(wrong===1?' wrong tap.':' wrong taps.'),'Reached level <b>'+bestLevel+' of 8</b>.']});
   }
   me.finish=end;meta();next();
   var tm=setInterval(function(){

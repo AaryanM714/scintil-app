@@ -38,8 +38,8 @@ Free to play, with 3 practice rounds a day. Scintil Pro is a one-time purchase f
 Scintil is for fun. It is not a medical product and does not measure intelligence.
 
 **What's New (1.0):** First release.
-**Support URL:** https://aaryanm714.github.io/scintil-app/   (replace with the real Pages URL)
-**Privacy Policy URL:** https://aaryanm714.github.io/scintil-app/privacy.html   (replace with the real Pages URL)
+**Support URL:** https://aaryanm714.github.io/scintil-app/
+**Privacy Policy URL:** https://aaryanm714.github.io/scintil-app/privacy.html
 **Copyright:** 2026 Aaryan Maharaj
 **Version:** 1.0   **Bundle ID:** com.mahasoul.scintil
 
@@ -53,7 +53,7 @@ Data not collected. (Revisit when AdMob is added: Identifiers and Usage Data for
 Uses no encryption beyond what iOS provides: Yes (ITSAppUsesNonExemptEncryption = false already set).
 
 ## App Review notes
-No login is needed. Open the app and tap any game on Today. Everything is stored on the device. The Pro screen is a placeholder in this first build: no purchase is offered yet. The daily reminder is optional and only schedules a local notification when turned on in Settings.
+No login is needed. Open the app and tap any game on Today. Everything is stored on the device. The Pro tab offers one non-consumable in-app purchase, Scintil Pro (com.mahasoul.scintil.pro, $2.99, one time), with a Restore purchases button. Use a sandbox account to test it. The daily reminder is optional and only schedules a local notification when turned on in Settings.
 
 ## Screenshots
 store/screenshots/*.png at 1290x2796 (6.9-inch iPhone). Upload to the 6.9" slot; App Store Connect scales them for smaller sizes.
