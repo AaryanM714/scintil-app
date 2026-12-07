@@ -28,6 +28,9 @@ Start a focus session for 10, 25 or 45 minutes with an optional brown noise.
 YOUR SKY
 Every day you play adds a star. Earn sparks, level up, and your sky grows richer with each stage: nebulas, a Milky Way, shooting stars, planets and an aurora.
 
+CALM BY DESIGN
+Soft ambient music and slow, gentle motion. Turn the music off in Settings any time.
+
 SIMPLE AND KIND
 Relaxed mode gives you more time and no penalties. Reduce motion is built in.
 Free to play, with 3 practice rounds a day. Scintil Pro is a one-time purchase for unlimited practice.

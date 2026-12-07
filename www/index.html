@@ -1459,7 +1459,7 @@ function echo(){
   function miss(){
     $('#eS').textContent='Missed on '+(len===8||len===11||len===18?'an ':'a ')+len+'-pad pattern';
     var m=$('#eM');
-    m.innerHTML='<div class="misspanel">'+(wind?'<p>Replay this pattern once and keep going.</p><button class="btn ghost" id="eW" style="background:var(--paper)">Replay pattern'+(S.pro?'':' <small>Watch a short ad</small>')+'</button>':'')+'<button class="btn" id="eF">Finish game</button></div>';
+    m.innerHTML='<div class="misspanel">'+(wind?'<p>Replay this pattern once and keep going.</p><button class="btn ghost" id="eW" style="background:var(--paper)">Replay pattern'+(S.pro?'':(CAP?' <small>Free, 3 a day</small>':' <small>Watch a short ad</small>'))+'</button>':'')+'<button class="btn" id="eF">Finish game</button></div>';
     if(wind)$('#eW').onclick=function(){showRewarded('Watch an ad to replay this pattern',function(){wind=false;play()})};
     $('#eF').onclick=done;
   }
