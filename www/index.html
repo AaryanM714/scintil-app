@@ -223,13 +223,13 @@ body.rm .amb i{animation:none}
 .btn.glint{background:var(--glint);color:var(--ink)}
 .btn small{display:block;font-weight:500;font-size:12px;opacity:.7}
 .glist{margin-top:16px;display:grid;gap:10px}
-.grow{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:10px 14px 10px 10px}
-.thumb{flex:none;width:92px;height:68px;border-radius:12px;overflow:hidden}
+.grow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px 10px 10px}
+.thumb{flex:none;width:84px;height:64px;border-radius:12px;overflow:hidden}
 .thumb svg{width:100%;height:100%;display:block}
 .grow .t{flex:1;min-width:0}
 .grow .n{display:block;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
 .grow .d{display:block;color:var(--mute);font-size:13px;line-height:1.25;margin-top:2px}
-.pill{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.pill{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
 .pill.soon{color:var(--mute);border-color:transparent;background:var(--paper)}
 .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gridT);color:#0B7A51;font-size:11px;font-weight:600;vertical-align:2px;font-family:var(--body);letter-spacing:0}
 .dim .n,.dim .d{color:var(--mute)}
@@ -568,11 +568,11 @@ h2.sect{margin-top:28px}
         <p class="sub" id="proSub">Play without interruptions.</p>
         <div id="proBuy">
           <div class="plans" id="plans">
-            <div class="plan on" style="grid-column:1/-1;text-align:left"><em>One time</em><div class="p tnum" id="proPrice">$2.99</div><div class="s">Pay once. Yours forever. No subscription.</div></div>
+            <div class="plan on" style="grid-column:1/-1;text-align:left"><div class="p tnum" id="proPrice">$2.99</div><div class="s">Pay once. No subscription.</div></div>
           </div>
         </div>
         <ul class="perks" id="perks">
-          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>No ads, ever.</b> If Scintil adds ads later, Pro stays ad-free.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Ad-free for good.</b> If ads ever come to Scintil, Pro stays without them.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Unlimited practice rounds.</b> Free players get 3 a day.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Pattern replays in Echo.</b> Free players get 3 a day.</span></li>
         </ul>
@@ -678,8 +678,8 @@ var ART={
   sprint:function(){
     var s='<svg viewBox="0 0 320 132" aria-hidden="true">';
     s+='<text x="160" y="58" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="44" fill="#0F1720">7 × 8</text>';
-    var vals=['54','56','58','64'],x0=41;
-    for(var i=0;i<4;i++){
+    var vals=['54','56','58'],x0=72;
+    for(var i=0;i<3;i++){
       var x=x0+i*62,on=i===1;
       s+='<rect x="'+x+'" y="82" width="52" height="30" rx="10" fill="'+(on?'#7B4FE0':'#fff')+'"/>';
       s+='<text x="'+(x+26)+'" y="102" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="'+(on?'#fff':'#0F1720')+'">'+vals[i]+'</text>';
@@ -943,7 +943,7 @@ function skyMarkup(n,logFn,nowIdx,ariaTxt,Hh,info,tierOv){
     '<radialGradient id="'+id+'h"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" style="stop-color:var(--glint)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--glint)" stop-opacity="0"/></radialGradient>'+
     '<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" style="stop-color:var(--glint)"/><stop offset="1" style="stop-color:var(--glint)" stop-opacity=".78"/></linearGradient>'+
     '<path id="'+id+'s" d="'+SPARK+'"/></defs><rect width="'+W+'" height="'+H+'" fill="#0F1720"/>';
-  s+='<ellipse cx="'+(W*.2)+'" cy="'+(H*.28)+'" rx="'+(W*.42)+'" ry="'+(H*.38)+'" fill="url(#'+id+'b)"/><ellipse cx="'+(W*.84)+'" cy="'+(H*.76)+'" rx="'+(W*.44)+'" ry="'+(H*.4)+'" fill="url(#'+id+'c)"/><ellipse cx="'+(W*.55)+'" cy="'+(H*.5)+'" rx="'+(W*.55)+'" ry="'+(H*.22)+'" fill="url(#'+id+'a)" transform="rotate(-12 '+(W*.55)+' '+(H*.5)+')"/>';
+  s+='<ellipse cx="'+(W*.2)+'" cy="'+(H*.28)+'" rx="'+(W*.42)+'" ry="'+(H*.38)+'" fill="url(#'+id+'b)"/><ellipse cx="'+(W*.84)+'" cy="'+(H*.76)+'" rx="'+(W*.44)+'" ry="'+(H*.4)+'" fill="url(#'+id+'c)"/>'+(T>=2?'<ellipse cx="'+(W*.55)+'" cy="'+(H*.5)+'" rx="'+(W*.55)+'" ry="'+(H*.22)+'" fill="url(#'+id+'a)" transform="rotate(-12 '+(W*.55)+' '+(H*.5)+')"/>':'')+'';
   if(T>=1)s+='<defs><radialGradient id="'+id+'t"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".22"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs><ellipse cx="'+(W*.45)+'" cy="'+(H*.85)+'" rx="'+(W*.45)+'" ry="'+(H*.3)+'" fill="url(#'+id+'t)"/>';
   if(T>=2){s+='<g transform="rotate(-20 '+(W/2)+' '+(H/2)+')">';var r3=rng(9);for(i=0;i<70;i++)s+='<circle cx="'+(r3()*W*1.2-W*.1).toFixed(1)+'" cy="'+(H/2+(r3()-.5)*H*.2).toFixed(1)+'" r="'+(r3()*.5+.25).toFixed(2)+'" fill="#fff" opacity="'+(r3()*.35+.1).toFixed(2)+'"/>';s+='</g>'}
   if(T>=5)s+='<path d="M0 '+(H*.2)+'C'+(W*.25)+' '+(H*.02)+' '+(W*.5)+' '+(H*.3)+' '+W+' '+(H*.08)+'" fill="none" stroke="#34D399" stroke-opacity=".22" stroke-width="'+(H*.08).toFixed(1)+'" stroke-linecap="round"/><path d="M0 '+(H*.2)+'C'+(W*.25)+' '+(H*.02)+' '+(W*.5)+' '+(H*.3)+' '+W+' '+(H*.08)+'" fill="none" stroke="#A7F3D0" stroke-opacity=".25" stroke-width="1.2"/>';
@@ -1014,7 +1014,7 @@ function renderPro(){
   $('#proBuy').hidden=p;
   if(CAP&&PRICE)$('#proPrice').textContent=PRICE;
   $('#proAct').innerHTML=p?(CAP?'':'<button class="btn ghost" id="proOff">Switch back to Free (demo)</button>'):
-    '<button class="btn glint" id="proOn">Unlock Pro'+(CAP&&PRICE?' for '+PRICE:'')+'<small>One-time purchase. '+(CAP?'':'Demo only. ')+'No subscription.</small></button>'+(CAP?'<button class="btn ghost" id="proRest" style="margin-top:10px;background:var(--paper)">Restore purchase</button>':'');
+    '<button class="btn glint" id="proOn">Unlock Pro'+(CAP&&PRICE?' for '+PRICE:'')+(CAP?'':'<small>Demo only</small>')+'</button>'+(CAP?'<button class="btn ghost" id="proRest" style="margin-top:10px">Restore purchase</button>':'');
   if(p&&!CAP)$('#proOff').onclick=function(){S.pro=false;save();render();toast('Back on Free.')};
   if(!p){
     $('#proOn').onclick=function(){
@@ -1045,10 +1045,10 @@ function openSettings(){
     '<div style="margin-top:6px">'+
     '<div class="set-row"><div class="t"><b>Your name</b><small>Shown to friends you challenge</small></div><input id="setName" maxlength="16" value="'+esc(S.name)+'" placeholder="Optional" aria-label="Your name"></div>'+
     sw('sound','Sound','Tones in Echo and answer feedback',S.set.sound)+
-    sw('music','Ambient music','Soft background sound. Quieter during games',S.set.music!==false)+
-    sw('haptics','Haptics','Short vibration on taps (phones that support it)',S.set.haptics)+
+    sw('music','Ambient music','Calm background music, quieter during games',S.set.music!==false)+
+    sw('haptics','Haptics','Vibration on taps',S.set.haptics)+
     sw('reduce','Reduce motion','Turns off animations',S.set.reduce)+
-    (CAP?sw('remind','Daily reminder','A gentle nudge at 7 pm',S.set.remind):'')+
+    (CAP?sw('remind','Daily reminder','A reminder at 7 pm',S.set.remind):'')+
     sw('relaxed','Relaxed timers','Timed games get 90 seconds, wrong answers cost nothing, and Echo plays slower',S.set.relaxed)+
     '</div><div class="acts" style="margin-top:14px">'+
     '<button class="btn ghost" id="setIntro" style="background:var(--paper)">Replay intro</button>'+
