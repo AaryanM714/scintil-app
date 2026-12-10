@@ -1,0 +1,426 @@
+{
+ "pop": [
+  [
+   "Which instrument has 88 keys on a standard full-size model?",
+   "Piano",
+   "Harp",
+   "Xylophone",
+   "Accordion"
+  ],
+  [
+   "How many strings does a standard violin have?",
+   "Four",
+   "Six",
+   "Five",
+   "Three"
+  ],
+  [
+   "Which music genre originated in the Bronx in the 1970s?",
+   "Hip-hop",
+   "Jazz",
+   "Country",
+   "Reggae"
+  ],
+  [
+   "Which company created the Super Mario Bros. series?",
+   "Nintendo",
+   "Sega",
+   "Atari",
+   "Sony"
+  ],
+  [
+   "Who invented the phonograph in 1877?",
+   "Thomas Edison",
+   "Alexander Graham Bell",
+   "Nikola Tesla",
+   "Guglielmo Marconi"
+  ],
+  [
+   "Which 1927 film is widely credited as the first feature-length talkie?",
+   "The Jazz Singer",
+   "Metropolis",
+   "Steamboat Willie",
+   "The Birth of a Nation"
+  ],
+  [
+   "Sushi is a traditional dish from which country?",
+   "Japan",
+   "China",
+   "South Korea",
+   "Thailand"
+  ],
+  [
+   "Which Italian city is considered the birthplace of pizza?",
+   "Naples",
+   "Rome",
+   "Milan",
+   "Venice"
+  ],
+  [
+   "Chocolate is made from the seeds of which tree?",
+   "Cacao",
+   "Coffee",
+   "Cola",
+   "Carob"
+  ],
+  [
+   "In a web address, what does the 'www' stand for?",
+   "World Wide Web",
+   "Wide World Web",
+   "World Web Window",
+   "Web World Wide"
+  ],
+  [
+   "Which British computer scientist invented the World Wide Web?",
+   "Tim Berners-Lee",
+   "Bill Gates",
+   "Steve Jobs",
+   "Vint Cerf"
+  ],
+  [
+   "What does the file format name GIF stand for?",
+   "Graphics Interchange Format",
+   "Graphic Image File",
+   "General Image Format",
+   "Global Image Frame"
+  ],
+  [
+   "Which company released the 1972 arcade game Pong?",
+   "Atari",
+   "Nintendo",
+   "Sega",
+   "Namco"
+  ],
+  [
+   "In Tetris, each falling piece is made of how many squares?",
+   "Four",
+   "Three",
+   "Five",
+   "Six"
+  ],
+  [
+   "Which Nintendo console, released in 2006, popularized motion controls?",
+   "Wii",
+   "GameCube",
+   "Nintendo 64",
+   "Game Boy Advance"
+  ],
+  [
+   "Which spice gives curry powder its yellow color?",
+   "Turmeric",
+   "Paprika",
+   "Cinnamon",
+   "Nutmeg"
+  ],
+  [
+   "The sandwich is named after which British nobleman's title?",
+   "Earl of Sandwich",
+   "Duke of Wellington",
+   "Baron of Beef",
+   "Lord Nelson"
+  ],
+  [
+   "Which brass instrument is played with a movable slide?",
+   "Trombone",
+   "Trumpet",
+   "Tuba",
+   "French horn"
+  ],
+  [
+   "The saxophone belongs to which instrument family?",
+   "Woodwind",
+   "Brass",
+   "Percussion",
+   "String"
+  ],
+  [
+   "Reggae music originated in which country?",
+   "Jamaica",
+   "Cuba",
+   "Brazil",
+   "Trinidad and Tobago"
+  ],
+  [
+   "Which US city is known as the birthplace of jazz?",
+   "New Orleans",
+   "Chicago",
+   "New York City",
+   "Memphis"
+  ],
+  [
+   "Who directed the 1960 thriller Psycho?",
+   "Alfred Hitchcock",
+   "Stanley Kubrick",
+   "Orson Welles",
+   "Billy Wilder"
+  ],
+  [
+   "Which was the first feature-length film made entirely with computer animation?",
+   "Toy Story",
+   "A Bug's Life",
+   "Finding Nemo",
+   "Monsters, Inc."
+  ],
+  [
+   "Which 1928 cartoon introduced Mickey Mouse to audiences with synchronized sound?",
+   "Steamboat Willie",
+   "Fantasia",
+   "Bambi",
+   "Pinocchio"
+  ],
+  [
+   "The PlayStation video game console line is made by which company?",
+   "Sony",
+   "Microsoft",
+   "Nintendo",
+   "Sega"
+  ],
+  [
+   "Which short-video app absorbed the app Musical.ly in 2018?",
+   "TikTok",
+   "Vine",
+   "Snapchat",
+   "Twitch"
+  ],
+  [
+   "Which legume is the main ingredient of traditional hummus?",
+   "Chickpeas",
+   "Lentils",
+   "Black beans",
+   "Soybeans"
+  ],
+  [
+   "Which early electronic instrument is played without touching it?",
+   "Theremin",
+   "Mellotron",
+   "Clavinet",
+   "Hammond organ"
+  ],
+  [
+   "Which fruit is the main ingredient of guacamole?",
+   "Avocado",
+   "Lime",
+   "Tomatillo",
+   "Mango"
+  ],
+  [
+   "In computing, what does RAM stand for?",
+   "Random Access Memory",
+   "Read Access Memory",
+   "Rapid Action Module",
+   "Random Application Mode"
+  ]
+ ],
+ "art": [
+  [
+   "Who painted the Mona Lisa?",
+   "Leonardo da Vinci",
+   "Michelangelo",
+   "Raphael",
+   "Sandro Botticelli"
+  ],
+  [
+   "Who painted The Starry Night in 1889?",
+   "Vincent van Gogh",
+   "Claude Monet",
+   "Edvard Munch",
+   "Paul Gauguin"
+  ],
+  [
+   "Who painted the ceiling of the Sistine Chapel?",
+   "Michelangelo",
+   "Raphael",
+   "Donatello",
+   "Titian"
+  ],
+  [
+   "Claude Monet is most associated with which art movement?",
+   "Impressionism",
+   "Cubism",
+   "Surrealism",
+   "Baroque"
+  ],
+  [
+   "Pablo Picasso and Georges Braque pioneered which movement?",
+   "Cubism",
+   "Fauvism",
+   "Dada",
+   "Futurism"
+  ],
+  [
+   "Who wrote the novel Pride and Prejudice?",
+   "Jane Austen",
+   "Charlotte Bronte",
+   "Mary Shelley",
+   "George Eliot"
+  ],
+  [
+   "Who wrote the dystopian novel 1984?",
+   "George Orwell",
+   "Aldous Huxley",
+   "Ray Bradbury",
+   "H. G. Wells"
+  ],
+  [
+   "In Greek mythology, who is the god of the sea?",
+   "Poseidon",
+   "Zeus",
+   "Hades",
+   "Apollo"
+  ],
+  [
+   "In Norse mythology, which god wields the hammer Mjolnir?",
+   "Thor",
+   "Odin",
+   "Loki",
+   "Baldr"
+  ],
+  [
+   "In grammar, which part of speech modifies a noun?",
+   "Adjective",
+   "Adverb",
+   "Preposition",
+   "Conjunction"
+  ],
+  [
+   "The word 'quarantine' comes from the Italian word for which number?",
+   "Forty",
+   "Thirty",
+   "Fourteen",
+   "Twenty-one"
+  ],
+  [
+   "How many different pitch classes are in the Western chromatic scale?",
+   "12",
+   "7",
+   "8",
+   "10"
+  ],
+  [
+   "Which clef is typically used for higher pitches, like a pianist's right hand?",
+   "Treble clef",
+   "Bass clef",
+   "Alto clef",
+   "Tenor clef"
+  ],
+  [
+   "Which architect designed the Guggenheim Museum in New York City?",
+   "Frank Lloyd Wright",
+   "I. M. Pei",
+   "Frank Gehry",
+   "Le Corbusier"
+  ],
+  [
+   "Pointed arches and flying buttresses define which architectural style?",
+   "Gothic",
+   "Romanesque",
+   "Baroque",
+   "Neoclassical"
+  ],
+  [
+   "Who painted The Persistence of Memory, with its melting clocks?",
+   "Salvador Dali",
+   "Rene Magritte",
+   "Joan Miro",
+   "Max Ernst"
+  ],
+  [
+   "Edvard Munch, painter of The Scream, was from which country?",
+   "Norway",
+   "Sweden",
+   "Denmark",
+   "Germany"
+  ],
+  [
+   "Which ancient Greek poet is credited with the Iliad and the Odyssey?",
+   "Homer",
+   "Virgil",
+   "Sophocles",
+   "Ovid"
+  ],
+  [
+   "Who wrote the novel Don Quixote?",
+   "Miguel de Cervantes",
+   "Lope de Vega",
+   "Dante Alighieri",
+   "Giovanni Boccaccio"
+  ],
+  [
+   "Who narrates Herman Melville's novel Moby-Dick?",
+   "Ishmael",
+   "Ahab",
+   "Queequeg",
+   "Starbuck"
+  ],
+  [
+   "The English word 'tsunami' comes from which language?",
+   "Japanese",
+   "Hawaiian",
+   "Chinese",
+   "Malay"
+  ],
+  [
+   "The English word 'algebra' comes from which language?",
+   "Arabic",
+   "Greek",
+   "Latin",
+   "Sanskrit"
+  ],
+  [
+   "Which Roman god is the counterpart of the Greek god Zeus?",
+   "Jupiter",
+   "Mars",
+   "Neptune",
+   "Saturn"
+  ],
+  [
+   "In Greek myth, Medusa's gaze turned people into what?",
+   "Stone",
+   "Salt",
+   "Ice",
+   "Gold"
+  ],
+  [
+   "Which pop artist is famous for his Campbell's Soup Cans series?",
+   "Andy Warhol",
+   "Roy Lichtenstein",
+   "Jasper Johns",
+   "Keith Haring"
+  ],
+  [
+   "Which Dutch master painted The Night Watch?",
+   "Rembrandt",
+   "Johannes Vermeer",
+   "Frans Hals",
+   "Peter Paul Rubens"
+  ],
+  [
+   "Which architect designed Barcelona's Sagrada Familia basilica?",
+   "Antoni Gaudi",
+   "Santiago Calatrava",
+   "Le Corbusier",
+   "Mies van der Rohe"
+  ],
+  [
+   "In music, what does the dynamic marking 'forte' tell a performer to do?",
+   "Play loudly",
+   "Play softly",
+   "Play quickly",
+   "Play slowly"
+  ],
+  [
+   "How many beats are in each measure of 3/4 time, as in a waltz?",
+   "Three",
+   "Four",
+   "Six",
+   "Two"
+  ],
+  [
+   "What is the term for a word with the opposite meaning of another word?",
+   "Antonym",
+   "Synonym",
+   "Homonym",
+   "Acronym"
+  ]
+ ]
+}

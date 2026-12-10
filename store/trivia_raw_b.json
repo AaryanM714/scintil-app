@@ -1,0 +1,426 @@
+{
+ "his": [
+  [
+   "Which ancient civilization built the pyramids at Giza?",
+   "Ancient Egyptians",
+   "Sumerians",
+   "Ancient Persians",
+   "Mayans"
+  ],
+  [
+   "Who was the first President of the United States?",
+   "George Washington",
+   "John Adams",
+   "Thomas Jefferson",
+   "Benjamin Franklin"
+  ],
+  [
+   "In what year did Columbus first reach the Americas?",
+   "1492",
+   "1453",
+   "1519",
+   "1607"
+  ],
+  [
+   "Which document, sealed in 1215, limited the power of the English king?",
+   "Magna Carta",
+   "Domesday Book",
+   "Petition of Right",
+   "Act of Union"
+  ],
+  [
+   "Which US president issued the Emancipation Proclamation?",
+   "Abraham Lincoln",
+   "Ulysses S. Grant",
+   "Andrew Johnson",
+   "James Buchanan"
+  ],
+  [
+   "In what year did the Berlin Wall fall?",
+   "1989",
+   "1961",
+   "1975",
+   "1991"
+  ],
+  [
+   "Who became the first emperor of Rome in 27 BCE?",
+   "Augustus",
+   "Nero",
+   "Julius Caesar",
+   "Constantine"
+  ],
+  [
+   "Which German's 1400s invention spread books across Europe?",
+   "Johannes Gutenberg",
+   "Martin Luther",
+   "Albrecht Durer",
+   "Johannes Kepler"
+  ],
+  [
+   "Lee surrendered at Appomattox Court House to end which war?",
+   "American Civil War",
+   "American Revolution",
+   "War of 1812",
+   "Mexican-American War"
+  ],
+  [
+   "Which 1066 battle began the Norman conquest of England?",
+   "Battle of Hastings",
+   "Battle of Agincourt",
+   "Battle of Bosworth",
+   "Battle of Crecy"
+  ],
+  [
+   "Which Greek city-state was famed for its harsh military training?",
+   "Sparta",
+   "Athens",
+   "Corinth",
+   "Delphi"
+  ],
+  [
+   "Which 1803 deal roughly doubled the size of the United States?",
+   "Louisiana Purchase",
+   "Gadsden Purchase",
+   "Alaska Purchase",
+   "Oregon Treaty"
+  ],
+  [
+   "Who was the main author of the Declaration of Independence?",
+   "Thomas Jefferson",
+   "John Adams",
+   "Benjamin Franklin",
+   "Alexander Hamilton"
+  ],
+  [
+   "Which ship carried the Pilgrims to Plymouth in 1620?",
+   "Mayflower",
+   "Santa Maria",
+   "Half Moon",
+   "Discovery"
+  ],
+  [
+   "Which Andean civilization built Machu Picchu?",
+   "Inca",
+   "Aztec",
+   "Maya",
+   "Olmec"
+  ],
+  [
+   "Which leader's nonviolent campaigns helped win India's independence?",
+   "Mahatma Gandhi",
+   "Jawaharlal Nehru",
+   "Subhas Chandra Bose",
+   "Muhammad Ali Jinnah"
+  ],
+  [
+   "Whose 1914 assassination in Sarajevo triggered World War I?",
+   "Archduke Franz Ferdinand",
+   "Kaiser Wilhelm II",
+   "Tsar Nicholas II",
+   "Emperor Franz Joseph"
+  ],
+  [
+   "Which 1957 Soviet satellite launched the space age?",
+   "Sputnik 1",
+   "Vostok 1",
+   "Explorer 1",
+   "Luna 2"
+  ],
+  [
+   "In what year did humans first land on the Moon?",
+   "1969",
+   "1965",
+   "1972",
+   "1961"
+  ],
+  [
+   "Rosa Parks's 1955 bus protest took place in which city?",
+   "Montgomery, Alabama",
+   "Selma, Alabama",
+   "Birmingham, Alabama",
+   "Little Rock, Arkansas"
+  ],
+  [
+   "Which constitutional amendment abolished slavery in the US?",
+   "13th Amendment",
+   "14th Amendment",
+   "15th Amendment",
+   "19th Amendment"
+  ],
+  [
+   "Who unified China in 221 BCE and took the title of first emperor?",
+   "Qin Shi Huang",
+   "Han Wudi",
+   "Kublai Khan",
+   "Sun Yat-sen"
+  ],
+  [
+   "Who founded the Mongol Empire in the early 1200s?",
+   "Genghis Khan",
+   "Kublai Khan",
+   "Attila the Hun",
+   "Tamerlane"
+  ],
+  [
+   "Which 1648 peace ended Europe's Thirty Years' War?",
+   "Peace of Westphalia",
+   "Treaty of Utrecht",
+   "Congress of Vienna",
+   "Peace of Augsburg"
+  ],
+  [
+   "Which treaty formally ended World War I with Germany in 1919?",
+   "Treaty of Versailles",
+   "Treaty of Paris",
+   "Treaty of Ghent",
+   "Treaty of Tordesillas"
+  ],
+  [
+   "Which people of Mesopotamia invented cuneiform writing?",
+   "Sumerians",
+   "Egyptians",
+   "Phoenicians",
+   "Minoans"
+  ],
+  [
+   "Who became British Prime Minister in May 1940?",
+   "Winston Churchill",
+   "Neville Chamberlain",
+   "Clement Attlee",
+   "Anthony Eden"
+  ],
+  [
+   "D-Day landings in 1944 took place on beaches in which region of France?",
+   "Normandy",
+   "Brittany",
+   "Provence",
+   "Calais"
+  ],
+  [
+   "Which Roman general crossed the Rubicon in 49 BCE, sparking civil war?",
+   "Julius Caesar",
+   "Pompey",
+   "Mark Antony",
+   "Scipio"
+  ],
+  [
+   "Whose expedition, begun in 1519, first sailed around the world?",
+   "Ferdinand Magellan",
+   "Vasco da Gama",
+   "Francis Drake",
+   "Christopher Columbus"
+  ]
+ ],
+ "spo": [
+  [
+   "How many players per team are on the court at once in basketball?",
+   "5",
+   "6",
+   "7",
+   "4"
+  ],
+  [
+   "How many points is a touchdown worth before the extra point?",
+   "6",
+   "7",
+   "3",
+   "5"
+  ],
+  [
+   "How many players per side are on the field in soccer, goalkeeper included?",
+   "11",
+   "10",
+   "9",
+   "12"
+  ],
+  [
+   "How many strikes does it take to strike out a batter in baseball?",
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  [
+   "Which Grand Slam tennis tournament is played on clay courts?",
+   "French Open",
+   "Wimbledon",
+   "Australian Open",
+   "US Open"
+  ],
+  [
+   "How long is a standard marathon?",
+   "26.2 miles",
+   "24.9 miles",
+   "26.8 miles",
+   "25.0 miles"
+  ],
+  [
+   "Which city hosted the first modern Olympic Games in 1896?",
+   "Athens",
+   "Paris",
+   "London",
+   "Rome"
+  ],
+  [
+   "How many innings are in a regulation game of professional baseball?",
+   "9",
+   "7",
+   "10",
+   "8"
+  ],
+  [
+   "In golf, what is a score of one under par on a hole called?",
+   "Birdie",
+   "Eagle",
+   "Bogey",
+   "Albatross"
+  ],
+  [
+   "Which swimming stroke pairs a dolphin kick with arms swept overhead together?",
+   "Butterfly",
+   "Breaststroke",
+   "Freestyle",
+   "Backstroke"
+  ],
+  [
+   "How many yards must an American football offense gain for a first down?",
+   "10",
+   "5",
+   "15",
+   "20"
+  ],
+  [
+   "In tennis scoring, what word means zero points?",
+   "Love",
+   "Nil",
+   "Duck",
+   "Zero"
+  ],
+  [
+   "How many points is a successful free throw worth in basketball?",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  [
+   "Which card sends a soccer player off the field?",
+   "Red card",
+   "Yellow card",
+   "Orange card",
+   "Blue card"
+  ],
+  [
+   "A 1600-meter race is how many laps of a standard 400-meter track?",
+   "4",
+   "3",
+   "5",
+   "6"
+  ],
+  [
+   "Which baseball fielder normally stands between second and third base?",
+   "Shortstop",
+   "Second baseman",
+   "Center fielder",
+   "Catcher"
+  ],
+  [
+   "How many touches may a volleyball team use to return the ball over the net?",
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  [
+   "How many interlocking rings are in the Olympic symbol?",
+   "5",
+   "4",
+   "6",
+   "7"
+  ],
+  [
+   "Which football player normally takes the snap from the center?",
+   "Quarterback",
+   "Running back",
+   "Tight end",
+   "Kicker"
+  ],
+  [
+   "Who invented basketball in 1891?",
+   "James Naismith",
+   "Abner Doubleday",
+   "Walter Camp",
+   "William Morgan"
+  ],
+  [
+   "Apart from the goalkeeper, which body parts can't touch the ball in soccer?",
+   "Hands and arms",
+   "Head",
+   "Chest",
+   "Thighs"
+  ],
+  [
+   "How many sets must a player win to take a best-of-five tennis match?",
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  [
+   "At which Olympics did Jesse Owens win four gold medals?",
+   "1936 Berlin",
+   "1932 Los Angeles",
+   "1948 London",
+   "1928 Amsterdam"
+  ],
+  [
+   "In what year did Nadia Comaneci score the first perfect 10 in Olympic gymnastics?",
+   "1976",
+   "1972",
+   "1980",
+   "1984"
+  ],
+  [
+   "How many bases, including home plate, are on a baseball diamond?",
+   "4",
+   "3",
+   "5",
+   "6"
+  ],
+  [
+   "How many yards long is an American football field between the goal lines?",
+   "100",
+   "110",
+   "90",
+   "120"
+  ],
+  [
+   "Which racket sport is played with a shuttlecock?",
+   "Badminton",
+   "Squash",
+   "Table tennis",
+   "Racquetball"
+  ],
+  [
+   "Which men's Olympic combined event includes shot put, pole vault and 1500 m?",
+   "Decathlon",
+   "Heptathlon",
+   "Modern pentathlon",
+   "Triathlon"
+  ],
+  [
+   "Which basketball violation is taking too many steps without dribbling?",
+   "Traveling",
+   "Goaltending",
+   "Charging",
+   "Backcourt violation"
+  ],
+  [
+   "Which city hosted the 1948 Summer Olympics, the first after World War II?",
+   "London",
+   "Berlin",
+   "Helsinki",
+   "Stockholm"
+  ]
+ ]
+}

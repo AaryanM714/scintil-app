@@ -1,0 +1,1274 @@
+{
+"sci": [
+[
+"What gas do plants absorb from the air to carry out photosynthesis?",
+"Carbon dioxide",
+"Oxygen",
+"Nitrogen",
+"Hydrogen"
+],
+[
+"Which planet is nicknamed the Red Planet?",
+"Mars",
+"Venus",
+"Mercury",
+"Neptune"
+],
+[
+"What is the chemical symbol for gold?",
+"Au",
+"Ag",
+"Gd",
+"Pt"
+],
+[
+"What is the largest organ of the human body?",
+"Skin",
+"Liver",
+"Heart",
+"Lungs"
+],
+[
+"What force keeps the planets in orbit around the Sun?",
+"Gravity",
+"Magnetism",
+"Friction",
+"Static electricity"
+],
+[
+"Which blood cells carry oxygen around the body?",
+"Red blood cells",
+"White blood cells",
+"Platelets",
+"Neurons"
+],
+[
+"What is the hardest naturally occurring substance?",
+"Diamond",
+"Quartz",
+"Graphite",
+"Topaz"
+],
+[
+"How many bones are in a typical adult human body?",
+"206",
+"186",
+"226",
+"256"
+],
+[
+"Which star is closest to Earth?",
+"The Sun",
+"Proxima Centauri",
+"Sirius",
+"Polaris"
+],
+[
+"Which animal is the largest living mammal?",
+"Blue whale",
+"African elephant",
+"Sperm whale",
+"Giraffe"
+],
+[
+"At sea level, pure water boils at what temperature?",
+"100 degrees Celsius",
+"90 degrees Celsius",
+"50 degrees Celsius",
+"0 degrees Celsius"
+],
+[
+"What type of rock forms when magma or lava cools and hardens?",
+"Igneous",
+"Sedimentary",
+"Metamorphic",
+"Fossiliferous"
+],
+[
+"What is the name for the boundary around a black hole from within which nothing can escape?",
+"Event horizon",
+"Singularity",
+"Photon sphere",
+"Accretion disk"
+],
+[
+"Which organelle produces most of a cell's ATP?",
+"Mitochondrion",
+"Ribosome",
+"Golgi apparatus",
+"Lysosome"
+],
+[
+"What is the most abundant gas in Earth's atmosphere?",
+"Nitrogen",
+"Oxygen",
+"Argon",
+"Carbon dioxide"
+],
+[
+"What is the most abundant protein in the human body?",
+"Collagen",
+"Keratin",
+"Hemoglobin",
+"Albumin"
+],
+[
+"Which subatomic particle carries a negative charge?",
+"Electron",
+"Proton",
+"Neutron",
+"Positron"
+],
+[
+"What is the pH of a neutral solution at room temperature?",
+"7",
+"0",
+"10",
+"14"
+],
+[
+"Which vitamin does skin produce when exposed to sunlight?",
+"Vitamin D",
+"Vitamin C",
+"Vitamin A",
+"Vitamin K"
+],
+[
+"What is the SI unit of force?",
+"Newton",
+"Joule",
+"Watt",
+"Pascal"
+],
+[
+"In DNA, which base pairs with adenine?",
+"Thymine",
+"Cytosine",
+"Guanine",
+"Uracil"
+],
+[
+"Which layer of Earth lies between the crust and the core?",
+"Mantle",
+"Troposphere",
+"Exosphere",
+"Biosphere"
+],
+[
+"Which part of the brain coordinates balance and fine movement?",
+"Cerebellum",
+"Hippocampus",
+"Medulla",
+"Thalamus"
+],
+[
+"A frog belongs to which class of animals?",
+"Amphibians",
+"Reptiles",
+"Fish",
+"Mammals"
+],
+[
+"Which organ produces the hormone insulin?",
+"Pancreas",
+"Liver",
+"Kidney",
+"Stomach"
+],
+[
+"Which blood type is the universal donor for red blood cells?",
+"O negative",
+"AB positive",
+"A negative",
+"B negative"
+],
+[
+"Which enzyme unwinds the DNA double helix during replication?",
+"Helicase",
+"Ligase",
+"Primase",
+"Amylase"
+],
+[
+"Which element has the highest electronegativity?",
+"Fluorine",
+"Oxygen",
+"Chlorine",
+"Nitrogen"
+],
+[
+"Which galaxy contains our solar system?",
+"Milky Way",
+"Andromeda",
+"Triangulum",
+"Whirlpool"
+],
+[
+"Cell division that makes two identical body cells is called what?",
+"Mitosis",
+"Meiosis",
+"Osmosis",
+"Diffusion"
+]
+],
+"geo": [
+[
+"What is the capital of France?",
+"Paris",
+"Lyon",
+"Marseille",
+"Brussels"
+],
+[
+"Which is the largest ocean on Earth?",
+"Pacific Ocean",
+"Atlantic Ocean",
+"Indian Ocean",
+"Arctic Ocean"
+],
+[
+"In which country is the Taj Mahal located?",
+"India",
+"Pakistan",
+"Bangladesh",
+"Nepal"
+],
+[
+"Which river flows through Cairo, Egypt?",
+"Nile",
+"Niger",
+"Congo",
+"Tigris"
+],
+[
+"What is the capital of Japan?",
+"Tokyo",
+"Kyoto",
+"Osaka",
+"Seoul"
+],
+[
+"Which mountain has the highest peak above sea level?",
+"Mount Everest",
+"K2",
+"Kangchenjunga",
+"Denali"
+],
+[
+"Which is the largest hot desert in the world?",
+"Sahara",
+"Gobi",
+"Kalahari",
+"Arabian"
+],
+[
+"What is the capital of Canada?",
+"Ottawa",
+"Toronto",
+"Vancouver",
+"Montreal"
+],
+[
+"Which country's outline is often described as boot-shaped?",
+"Italy",
+"Greece",
+"Portugal",
+"Spain"
+],
+[
+"What is the capital of Australia?",
+"Canberra",
+"Sydney",
+"Melbourne",
+"Perth"
+],
+[
+"In which US state is the Grand Canyon located?",
+"Arizona",
+"Utah",
+"Nevada",
+"Colorado"
+],
+[
+"Which country has the largest land area in the world?",
+"Russia",
+"Canada",
+"China",
+"United States"
+],
+[
+"What is the capital of Brazil?",
+"Brasilia",
+"Rio de Janeiro",
+"Sao Paulo",
+"Salvador"
+],
+[
+"Which mountain range traditionally divides Europe from Asia?",
+"Ural Mountains",
+"Alps",
+"Pyrenees",
+"Carpathians"
+],
+[
+"What is the capital of Turkey?",
+"Ankara",
+"Istanbul",
+"Izmir",
+"Bursa"
+],
+[
+"Lake Victoria is shared by Uganda, Kenya and which other country?",
+"Tanzania",
+"Ethiopia",
+"Zambia",
+"Rwanda"
+],
+[
+"Which country is the historic city of Timbuktu in?",
+"Mali",
+"Niger",
+"Chad",
+"Sudan"
+],
+[
+"What is the smallest independent country by land area?",
+"Vatican City",
+"Monaco",
+"San Marino",
+"Liechtenstein"
+],
+[
+"Machu Picchu, the Inca citadel, is found in which country?",
+"Peru",
+"Bolivia",
+"Ecuador",
+"Chile"
+],
+[
+"The Danube River empties into which sea?",
+"Black Sea",
+"Baltic Sea",
+"Caspian Sea",
+"Adriatic Sea"
+],
+[
+"Which is the largest island in the world that is not a continent?",
+"Greenland",
+"Borneo",
+"Madagascar",
+"New Guinea"
+],
+[
+"Which Moroccan city is known as the Red City?",
+"Marrakesh",
+"Tangier",
+"Rabat",
+"Fez"
+],
+[
+"What is the capital of New Zealand?",
+"Wellington",
+"Auckland",
+"Christchurch",
+"Hamilton"
+],
+[
+"Which strait separates Spain from Morocco?",
+"Strait of Gibraltar",
+"Bosporus",
+"Strait of Hormuz",
+"Strait of Malacca"
+],
+[
+"Which is the deepest lake in the world?",
+"Lake Baikal",
+"Lake Superior",
+"Lake Tanganyika",
+"Lake Victoria"
+],
+[
+"Which African country was formerly known as Abyssinia?",
+"Ethiopia",
+"Eritrea",
+"Somalia",
+"Sudan"
+],
+[
+"Lake Titicaca lies on the border of Peru and which country?",
+"Bolivia",
+"Chile",
+"Ecuador",
+"Argentina"
+],
+[
+"Which is the longest river entirely within Europe?",
+"Volga",
+"Danube",
+"Rhine",
+"Dnieper"
+],
+[
+"What is the capital of Myanmar?",
+"Naypyidaw",
+"Yangon",
+"Mandalay",
+"Bago"
+],
+[
+"Which country has the only non-rectangular national flag?",
+"Nepal",
+"Bhutan",
+"Sri Lanka",
+"Laos"
+]
+],
+"his": [
+[
+"Which ancient civilization built the pyramids at Giza?",
+"Ancient Egyptians",
+"Sumerians",
+"Ancient Persians",
+"Mayans"
+],
+[
+"Who was the first President of the United States?",
+"George Washington",
+"John Adams",
+"Thomas Jefferson",
+"Benjamin Franklin"
+],
+[
+"In what year did Christopher Columbus first sail across the Atlantic to the Caribbean?",
+"1492",
+"1453",
+"1519",
+"1607"
+],
+[
+"Which document, sealed in 1215, limited the power of the English king?",
+"Magna Carta",
+"Domesday Book",
+"Petition of Right",
+"Act of Union"
+],
+[
+"Which US president issued the Emancipation Proclamation?",
+"Abraham Lincoln",
+"Ulysses S. Grant",
+"Andrew Johnson",
+"James Buchanan"
+],
+[
+"In what year did the Berlin Wall fall?",
+"1989",
+"1961",
+"1975",
+"1991"
+],
+[
+"Who became the first emperor of Rome in 27 BCE?",
+"Augustus",
+"Nero",
+"Julius Caesar",
+"Constantine"
+],
+[
+"Which German's 1400s invention spread books across Europe?",
+"Johannes Gutenberg",
+"Martin Luther",
+"Albrecht Durer",
+"Johannes Kepler"
+],
+[
+"Lee surrendered at Appomattox Court House to end which war?",
+"American Civil War",
+"American Revolution",
+"War of 1812",
+"Mexican-American War"
+],
+[
+"Which 1066 battle began the Norman conquest of England?",
+"Battle of Hastings",
+"Battle of Agincourt",
+"Battle of Bosworth",
+"Battle of Crecy"
+],
+[
+"Which Greek city-state was famed for its harsh military training?",
+"Sparta",
+"Athens",
+"Corinth",
+"Delphi"
+],
+[
+"Which 1803 deal roughly doubled the size of the United States?",
+"Louisiana Purchase",
+"Gadsden Purchase",
+"Alaska Purchase",
+"Oregon Treaty"
+],
+[
+"Who was the main author of the Declaration of Independence?",
+"Thomas Jefferson",
+"John Adams",
+"Benjamin Franklin",
+"Alexander Hamilton"
+],
+[
+"Which ship carried the Pilgrims to Plymouth in 1620?",
+"Mayflower",
+"Santa Maria",
+"Half Moon",
+"Discovery"
+],
+[
+"Which civilization built its capital Tenochtitlan on the site of today's Mexico City?",
+"Aztec",
+"Inca",
+"Maya",
+"Olmec"
+],
+[
+"Which leader led the 1930 Salt March to protest British rule in India?",
+"Mahatma Gandhi",
+"Jawaharlal Nehru",
+"Subhas Chandra Bose",
+"Muhammad Ali Jinnah"
+],
+[
+"Whose 1914 assassination in Sarajevo triggered World War I?",
+"Archduke Franz Ferdinand",
+"Kaiser Wilhelm II",
+"Tsar Nicholas II",
+"Emperor Franz Joseph"
+],
+[
+"Which 1957 Soviet satellite launched the space age?",
+"Sputnik 1",
+"Vostok 1",
+"Explorer 1",
+"Luna 2"
+],
+[
+"In what year did humans first land on the Moon?",
+"1969",
+"1965",
+"1972",
+"1961"
+],
+[
+"Rosa Parks's 1955 bus protest took place in which city?",
+"Montgomery, Alabama",
+"Selma, Alabama",
+"Birmingham, Alabama",
+"Little Rock, Arkansas"
+],
+[
+"Which constitutional amendment abolished slavery in the US?",
+"13th Amendment",
+"14th Amendment",
+"15th Amendment",
+"19th Amendment"
+],
+[
+"Who unified China in 221 BCE and took the title of first emperor?",
+"Qin Shi Huang",
+"Han Wudi",
+"Kublai Khan",
+"Sun Yat-sen"
+],
+[
+"Who founded the Mongol Empire in the early 1200s?",
+"Genghis Khan",
+"Kublai Khan",
+"Attila the Hun",
+"Tamerlane"
+],
+[
+"Which 1648 peace ended Europe's Thirty Years' War?",
+"Peace of Westphalia",
+"Treaty of Utrecht",
+"Congress of Vienna",
+"Peace of Augsburg"
+],
+[
+"Which treaty formally ended World War I with Germany in 1919?",
+"Treaty of Versailles",
+"Treaty of Paris",
+"Treaty of Ghent",
+"Treaty of Tordesillas"
+],
+[
+"Which people of Mesopotamia invented cuneiform writing?",
+"Sumerians",
+"Egyptians",
+"Phoenicians",
+"Minoans"
+],
+[
+"Who became British Prime Minister in May 1940?",
+"Winston Churchill",
+"Neville Chamberlain",
+"Clement Attlee",
+"Anthony Eden"
+],
+[
+"D-Day landings in 1944 took place on beaches in which region of France?",
+"Normandy",
+"Brittany",
+"Provence",
+"Calais"
+],
+[
+"Which Roman general crossed the Rubicon in 49 BCE, sparking civil war?",
+"Julius Caesar",
+"Pompey",
+"Mark Antony",
+"Scipio"
+],
+[
+"Whose expedition, begun in 1519, first sailed around the world?",
+"Ferdinand Magellan",
+"Vasco da Gama",
+"Francis Drake",
+"Christopher Columbus"
+]
+],
+"spo": [
+[
+"How many players per team are on the court at once in basketball?",
+"5",
+"6",
+"7",
+"4"
+],
+[
+"How many points is a touchdown worth before the extra point?",
+"6",
+"7",
+"3",
+"5"
+],
+[
+"How many players per side are on the field in soccer, goalkeeper included?",
+"11",
+"10",
+"9",
+"12"
+],
+[
+"How many strikes does it take to strike out a batter in baseball?",
+"3",
+"2",
+"4",
+"5"
+],
+[
+"Which Grand Slam tennis tournament is played on clay courts?",
+"French Open",
+"Wimbledon",
+"Australian Open",
+"US Open"
+],
+[
+"How long is a standard marathon?",
+"26.2 miles",
+"24.9 miles",
+"26.8 miles",
+"25.0 miles"
+],
+[
+"Which city hosted the first modern Olympic Games in 1896?",
+"Athens",
+"Paris",
+"London",
+"Rome"
+],
+[
+"How many innings are in a regulation game of professional baseball?",
+"9",
+"7",
+"10",
+"8"
+],
+[
+"In golf, what is a score of one under par on a hole called?",
+"Birdie",
+"Eagle",
+"Bogey",
+"Albatross"
+],
+[
+"Which swimming stroke pairs a dolphin kick with arms swept overhead together?",
+"Butterfly",
+"Breaststroke",
+"Freestyle",
+"Backstroke"
+],
+[
+"How many yards must an American football offense gain for a first down?",
+"10",
+"5",
+"15",
+"20"
+],
+[
+"In tennis scoring, what word means zero points?",
+"Love",
+"Nil",
+"Duck",
+"Zero"
+],
+[
+"How many points is a successful free throw worth in basketball?",
+"1",
+"2",
+"3",
+"4"
+],
+[
+"Which card sends a soccer player off the field?",
+"Red card",
+"Yellow card",
+"Orange card",
+"Blue card"
+],
+[
+"A 1600-meter race is how many laps of a standard 400-meter track?",
+"4",
+"3",
+"5",
+"6"
+],
+[
+"Which baseball fielder normally stands between second and third base?",
+"Shortstop",
+"Second baseman",
+"Center fielder",
+"Catcher"
+],
+[
+"How many touches may a volleyball team use to return the ball over the net?",
+"3",
+"2",
+"4",
+"5"
+],
+[
+"How many interlocking rings are in the Olympic symbol?",
+"5",
+"4",
+"6",
+"7"
+],
+[
+"Which football player normally takes the snap from the center?",
+"Quarterback",
+"Running back",
+"Tight end",
+"Kicker"
+],
+[
+"Who invented basketball in 1891?",
+"James Naismith",
+"Abner Doubleday",
+"Walter Camp",
+"William Morgan"
+],
+[
+"Apart from the goalkeeper, which body parts can't touch the ball in soccer?",
+"Hands and arms",
+"Head",
+"Chest",
+"Thighs"
+],
+[
+"How many sets must a player win to take a best-of-five tennis match?",
+"3",
+"2",
+"4",
+"5"
+],
+[
+"At which Olympics did Jesse Owens win four gold medals?",
+"1936 Berlin",
+"1932 Los Angeles",
+"1960 Rome",
+"1928 Amsterdam"
+],
+[
+"In what year did Nadia Comaneci score the first perfect 10 in Olympic gymnastics?",
+"1976",
+"1972",
+"1980",
+"1984"
+],
+[
+"How many bases, including home plate, are on a baseball diamond?",
+"4",
+"3",
+"5",
+"6"
+],
+[
+"How many yards long is an American football field between the goal lines?",
+"100",
+"110",
+"90",
+"120"
+],
+[
+"Which racket sport is played with a shuttlecock?",
+"Badminton",
+"Squash",
+"Table tennis",
+"Racquetball"
+],
+[
+"Which men's Olympic combined event includes shot put, pole vault and 1500 m?",
+"Decathlon",
+"Heptathlon",
+"Modern pentathlon",
+"Triathlon"
+],
+[
+"Which basketball violation is taking too many steps without dribbling?",
+"Traveling",
+"Goaltending",
+"Charging",
+"Backcourt violation"
+],
+[
+"Which city hosted the 1948 Summer Olympics, the first after World War II?",
+"London",
+"Berlin",
+"Helsinki",
+"Stockholm"
+]
+],
+"pop": [
+[
+"Which instrument has 88 keys on a standard full-size model?",
+"Piano",
+"Harp",
+"Xylophone",
+"Accordion"
+],
+[
+"How many strings does a standard violin have?",
+"Four",
+"Six",
+"Five",
+"Three"
+],
+[
+"Which music genre originated in the Bronx in the 1970s?",
+"Hip-hop",
+"Jazz",
+"Country",
+"Reggae"
+],
+[
+"Which company created the Super Mario Bros. series?",
+"Nintendo",
+"Sega",
+"Atari",
+"Sony"
+],
+[
+"Who invented the phonograph in 1877?",
+"Thomas Edison",
+"Alexander Graham Bell",
+"Nikola Tesla",
+"Guglielmo Marconi"
+],
+[
+"Which 1927 film is widely credited as the first feature-length movie with synchronized spoken dialogue?",
+"The Jazz Singer",
+"Metropolis",
+"Steamboat Willie",
+"The Birth of a Nation"
+],
+[
+"Sushi is a traditional dish from which country?",
+"Japan",
+"China",
+"South Korea",
+"Thailand"
+],
+[
+"Which Italian city is considered the birthplace of pizza?",
+"Naples",
+"Rome",
+"Milan",
+"Venice"
+],
+[
+"Chocolate is made from the seeds of which tree?",
+"Cacao",
+"Coffee",
+"Cola",
+"Carob"
+],
+[
+"Which 2013 Disney animated movie features the song 'Let It Go'?",
+"Frozen",
+"Moana",
+"Tangled",
+"Encanto"
+],
+[
+"Which British computer scientist invented the World Wide Web?",
+"Tim Berners-Lee",
+"Bill Gates",
+"Steve Jobs",
+"Vint Cerf"
+],
+[
+"What does the file format name GIF stand for?",
+"Graphics Interchange Format",
+"Graphic Image File",
+"General Image Format",
+"Global Image Frame"
+],
+[
+"Which company released the 1972 arcade game Pong?",
+"Atari",
+"Nintendo",
+"Sega",
+"Namco"
+],
+[
+"In Tetris, each falling piece is made of how many squares?",
+"Four",
+"Three",
+"Five",
+"Six"
+],
+[
+"Which Nintendo console, released in 2006, popularized motion controls?",
+"Wii",
+"GameCube",
+"Nintendo 64",
+"Game Boy Advance"
+],
+[
+"Which spice gives curry powder its yellow color?",
+"Turmeric",
+"Paprika",
+"Cinnamon",
+"Nutmeg"
+],
+[
+"The sandwich is named after which British nobleman's title?",
+"Earl of Sandwich",
+"Duke of Wellington",
+"Baron of Beef",
+"Lord Nelson"
+],
+[
+"Which brass instrument is played with a movable slide?",
+"Trombone",
+"Trumpet",
+"Tuba",
+"French horn"
+],
+[
+"The saxophone belongs to which instrument family?",
+"Woodwind",
+"Brass",
+"Percussion",
+"String"
+],
+[
+"Reggae music originated in which country?",
+"Jamaica",
+"Cuba",
+"Brazil",
+"Trinidad and Tobago"
+],
+[
+"Which US city is known as the birthplace of jazz?",
+"New Orleans",
+"Chicago",
+"New York City",
+"Memphis"
+],
+[
+"Who directed the 1960 thriller Psycho?",
+"Alfred Hitchcock",
+"Stanley Kubrick",
+"Orson Welles",
+"Billy Wilder"
+],
+[
+"Which was the first feature-length film made entirely with computer animation?",
+"Toy Story",
+"A Bug's Life",
+"Finding Nemo",
+"Monsters, Inc."
+],
+[
+"Which 1928 cartoon introduced Mickey Mouse to audiences with synchronized sound?",
+"Steamboat Willie",
+"Fantasia",
+"Bambi",
+"Pinocchio"
+],
+[
+"The PlayStation video game console line is made by which company?",
+"Sony",
+"Microsoft",
+"Nintendo",
+"Sega"
+],
+[
+"Which short-video app absorbed the app Musical.ly in 2018?",
+"TikTok",
+"Vine",
+"Snapchat",
+"Twitch"
+],
+[
+"Which legume is the main ingredient of traditional hummus?",
+"Chickpeas",
+"Lentils",
+"Black beans",
+"Soybeans"
+],
+[
+"Which early electronic instrument is played without touching it?",
+"Theremin",
+"Mellotron",
+"Clavinet",
+"Hammond organ"
+],
+[
+"Which fruit is the main ingredient of guacamole?",
+"Avocado",
+"Lime",
+"Tomatillo",
+"Mango"
+],
+[
+"In computing, what does RAM stand for?",
+"Random Access Memory",
+"Read Access Memory",
+"Rapid Action Module",
+"Random Application Mode"
+]
+],
+"art": [
+[
+"Who painted the Mona Lisa?",
+"Leonardo da Vinci",
+"Michelangelo",
+"Raphael",
+"Sandro Botticelli"
+],
+[
+"Who painted The Starry Night in 1889?",
+"Vincent van Gogh",
+"Claude Monet",
+"Edvard Munch",
+"Paul Gauguin"
+],
+[
+"Who painted the ceiling of the Sistine Chapel?",
+"Michelangelo",
+"Raphael",
+"Donatello",
+"Titian"
+],
+[
+"Claude Monet is most associated with which art movement?",
+"Impressionism",
+"Cubism",
+"Surrealism",
+"Baroque"
+],
+[
+"Pablo Picasso and Georges Braque pioneered which movement?",
+"Cubism",
+"Fauvism",
+"Dada",
+"Futurism"
+],
+[
+"Who wrote the novel Pride and Prejudice?",
+"Jane Austen",
+"Charlotte Bronte",
+"Mary Shelley",
+"George Eliot"
+],
+[
+"Who wrote the dystopian novel 1984?",
+"George Orwell",
+"Aldous Huxley",
+"Ray Bradbury",
+"H. G. Wells"
+],
+[
+"In Greek mythology, who is the god of the sea?",
+"Poseidon",
+"Zeus",
+"Hades",
+"Apollo"
+],
+[
+"In Norse mythology, which god wields the hammer Mjolnir?",
+"Thor",
+"Odin",
+"Loki",
+"Baldr"
+],
+[
+"In grammar, which part of speech modifies a noun?",
+"Adjective",
+"Adverb",
+"Preposition",
+"Conjunction"
+],
+[
+"The word 'quarantine' comes from the Italian word for which number?",
+"Forty",
+"Thirty",
+"Fourteen",
+"Twenty-one"
+],
+[
+"How many different pitch classes are in the Western chromatic scale?",
+"12",
+"7",
+"8",
+"10"
+],
+[
+"Which clef is typically used for higher pitches, like a pianist's right hand?",
+"Treble clef",
+"Bass clef",
+"Alto clef",
+"Tenor clef"
+],
+[
+"Which architect designed the Guggenheim Museum in New York City?",
+"Frank Lloyd Wright",
+"I. M. Pei",
+"Frank Gehry",
+"Le Corbusier"
+],
+[
+"Pointed arches and flying buttresses define which architectural style?",
+"Gothic",
+"Romanesque",
+"Baroque",
+"Neoclassical"
+],
+[
+"Who painted The Persistence of Memory, with its melting clocks?",
+"Salvador Dali",
+"Rene Magritte",
+"Joan Miro",
+"Max Ernst"
+],
+[
+"Edvard Munch, painter of The Scream, was from which country?",
+"Norway",
+"Sweden",
+"Denmark",
+"Germany"
+],
+[
+"Which ancient Greek poet is credited with the Iliad and the Odyssey?",
+"Homer",
+"Virgil",
+"Sophocles",
+"Ovid"
+],
+[
+"Who wrote the novel Don Quixote?",
+"Miguel de Cervantes",
+"Lope de Vega",
+"Dante Alighieri",
+"Giovanni Boccaccio"
+],
+[
+"Who narrates Herman Melville's novel Moby-Dick?",
+"Ishmael",
+"Ahab",
+"Queequeg",
+"Starbuck"
+],
+[
+"The English word 'tsunami' comes from which language?",
+"Japanese",
+"Hawaiian",
+"Chinese",
+"Malay"
+],
+[
+"The English word 'algebra' comes from which language?",
+"Arabic",
+"Greek",
+"Latin",
+"Sanskrit"
+],
+[
+"Which Roman god is the counterpart of the Greek god Zeus?",
+"Jupiter",
+"Mars",
+"Neptune",
+"Saturn"
+],
+[
+"In Greek myth, Medusa's gaze turned people into what?",
+"Stone",
+"Salt",
+"Ice",
+"Gold"
+],
+[
+"Which pop artist is famous for his Campbell's Soup Cans series?",
+"Andy Warhol",
+"Roy Lichtenstein",
+"Jasper Johns",
+"Keith Haring"
+],
+[
+"Which Dutch master painted The Night Watch?",
+"Rembrandt",
+"Johannes Vermeer",
+"Frans Hals",
+"Peter Paul Rubens"
+],
+[
+"Which architect designed Barcelona's Sagrada Familia basilica?",
+"Antoni Gaudi",
+"Santiago Calatrava",
+"Le Corbusier",
+"Mies van der Rohe"
+],
+[
+"In music, what does the dynamic marking 'forte' tell a performer to do?",
+"Play loudly",
+"Play softly",
+"Play quickly",
+"Play slowly"
+],
+[
+"How many beats are in each measure of 3/4 time, as in a waltz?",
+"Three",
+"Four",
+"Six",
+"Two"
+],
+[
+"What is the term for a word with the opposite meaning of another word?",
+"Antonym",
+"Synonym",
+"Homonym",
+"Acronym"
+]
+]
+}

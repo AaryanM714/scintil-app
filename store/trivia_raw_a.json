@@ -1,0 +1,426 @@
+{
+ "sci": [
+  [
+   "What gas do plants absorb from the air to carry out photosynthesis?",
+   "Carbon dioxide",
+   "Oxygen",
+   "Nitrogen",
+   "Hydrogen"
+  ],
+  [
+   "Which planet is nicknamed the Red Planet?",
+   "Mars",
+   "Venus",
+   "Mercury",
+   "Neptune"
+  ],
+  [
+   "What is the chemical symbol for gold?",
+   "Au",
+   "Ag",
+   "Gd",
+   "Pt"
+  ],
+  [
+   "What is the largest organ of the human body?",
+   "Skin",
+   "Liver",
+   "Heart",
+   "Lungs"
+  ],
+  [
+   "What force keeps the planets in orbit around the Sun?",
+   "Gravity",
+   "Magnetism",
+   "Friction",
+   "Static electricity"
+  ],
+  [
+   "Which blood cells carry oxygen around the body?",
+   "Red blood cells",
+   "White blood cells",
+   "Platelets",
+   "Neurons"
+  ],
+  [
+   "What is the hardest naturally occurring substance?",
+   "Diamond",
+   "Quartz",
+   "Graphite",
+   "Topaz"
+  ],
+  [
+   "How many bones are in a typical adult human body?",
+   "206",
+   "186",
+   "226",
+   "256"
+  ],
+  [
+   "Which star is closest to Earth?",
+   "The Sun",
+   "Proxima Centauri",
+   "Sirius",
+   "Polaris"
+  ],
+  [
+   "Which animal is the largest living mammal?",
+   "Blue whale",
+   "African elephant",
+   "Sperm whale",
+   "Giraffe"
+  ],
+  [
+   "At sea level, pure water boils at what temperature?",
+   "100 degrees Celsius",
+   "90 degrees Celsius",
+   "50 degrees Celsius",
+   "0 degrees Celsius"
+  ],
+  [
+   "What type of rock forms when magma or lava cools and hardens?",
+   "Igneous",
+   "Sedimentary",
+   "Metamorphic",
+   "Fossiliferous"
+  ],
+  [
+   "What is the name for the boundary around a black hole beyond which nothing escapes?",
+   "Event horizon",
+   "Singularity",
+   "Photon sphere",
+   "Accretion disk"
+  ],
+  [
+   "Which organelle produces most of a cell's ATP?",
+   "Mitochondrion",
+   "Ribosome",
+   "Golgi apparatus",
+   "Lysosome"
+  ],
+  [
+   "What is the most abundant gas in Earth's atmosphere?",
+   "Nitrogen",
+   "Oxygen",
+   "Argon",
+   "Carbon dioxide"
+  ],
+  [
+   "What is the most abundant protein in the human body?",
+   "Collagen",
+   "Keratin",
+   "Hemoglobin",
+   "Albumin"
+  ],
+  [
+   "Which subatomic particle carries a negative charge?",
+   "Electron",
+   "Proton",
+   "Neutron",
+   "Positron"
+  ],
+  [
+   "What is the pH of a neutral solution at room temperature?",
+   "7",
+   "0",
+   "10",
+   "14"
+  ],
+  [
+   "Which vitamin does skin produce when exposed to sunlight?",
+   "Vitamin D",
+   "Vitamin C",
+   "Vitamin A",
+   "Vitamin K"
+  ],
+  [
+   "What is the SI unit of force?",
+   "Newton",
+   "Joule",
+   "Watt",
+   "Pascal"
+  ],
+  [
+   "In DNA, which base pairs with adenine?",
+   "Thymine",
+   "Cytosine",
+   "Guanine",
+   "Uracil"
+  ],
+  [
+   "Which layer of Earth lies between the crust and the core?",
+   "Mantle",
+   "Troposphere",
+   "Exosphere",
+   "Biosphere"
+  ],
+  [
+   "Which part of the brain coordinates balance and fine movement?",
+   "Cerebellum",
+   "Hippocampus",
+   "Medulla",
+   "Thalamus"
+  ],
+  [
+   "A frog belongs to which class of animals?",
+   "Amphibians",
+   "Reptiles",
+   "Fish",
+   "Mammals"
+  ],
+  [
+   "Which organ produces the hormone insulin?",
+   "Pancreas",
+   "Liver",
+   "Kidney",
+   "Stomach"
+  ],
+  [
+   "Which blood type is the universal donor for red blood cells?",
+   "O negative",
+   "AB positive",
+   "A negative",
+   "B negative"
+  ],
+  [
+   "Which enzyme unwinds the DNA double helix during replication?",
+   "Helicase",
+   "Ligase",
+   "Primase",
+   "Amylase"
+  ],
+  [
+   "Which element has the highest electronegativity?",
+   "Fluorine",
+   "Oxygen",
+   "Chlorine",
+   "Nitrogen"
+  ],
+  [
+   "Which galaxy contains our solar system?",
+   "Milky Way",
+   "Andromeda",
+   "Triangulum",
+   "Whirlpool"
+  ],
+  [
+   "Cell division that makes two identical body cells is called what?",
+   "Mitosis",
+   "Meiosis",
+   "Osmosis",
+   "Diffusion"
+  ]
+ ],
+ "geo": [
+  [
+   "What is the capital of France?",
+   "Paris",
+   "Lyon",
+   "Marseille",
+   "Brussels"
+  ],
+  [
+   "Which is the largest ocean on Earth?",
+   "Pacific Ocean",
+   "Atlantic Ocean",
+   "Indian Ocean",
+   "Arctic Ocean"
+  ],
+  [
+   "In which country is the Taj Mahal located?",
+   "India",
+   "Pakistan",
+   "Bangladesh",
+   "Nepal"
+  ],
+  [
+   "Which river flows through Cairo, Egypt?",
+   "Nile",
+   "Niger",
+   "Congo",
+   "Tigris"
+  ],
+  [
+   "What is the capital of Japan?",
+   "Tokyo",
+   "Kyoto",
+   "Osaka",
+   "Seoul"
+  ],
+  [
+   "Which mountain has the highest peak above sea level?",
+   "Mount Everest",
+   "K2",
+   "Kangchenjunga",
+   "Denali"
+  ],
+  [
+   "Which is the largest hot desert in the world?",
+   "Sahara",
+   "Gobi",
+   "Kalahari",
+   "Arabian"
+  ],
+  [
+   "What is the capital of Canada?",
+   "Ottawa",
+   "Toronto",
+   "Vancouver",
+   "Montreal"
+  ],
+  [
+   "Which country's outline is often described as boot-shaped?",
+   "Italy",
+   "Greece",
+   "Portugal",
+   "Spain"
+  ],
+  [
+   "What is the capital of Australia?",
+   "Canberra",
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ],
+  [
+   "In which US state is the Grand Canyon located?",
+   "Arizona",
+   "Utah",
+   "Nevada",
+   "Colorado"
+  ],
+  [
+   "Which country has the largest land area in the world?",
+   "Russia",
+   "Canada",
+   "China",
+   "United States"
+  ],
+  [
+   "What is the capital of Brazil?",
+   "Brasilia",
+   "Rio de Janeiro",
+   "Sao Paulo",
+   "Salvador"
+  ],
+  [
+   "Which mountain range traditionally divides Europe from Asia?",
+   "Ural Mountains",
+   "Alps",
+   "Pyrenees",
+   "Carpathians"
+  ],
+  [
+   "What is the capital of Turkey?",
+   "Ankara",
+   "Istanbul",
+   "Izmir",
+   "Bursa"
+  ],
+  [
+   "Lake Victoria is shared by Uganda, Kenya and which other country?",
+   "Tanzania",
+   "Ethiopia",
+   "Zambia",
+   "Rwanda"
+  ],
+  [
+   "Which country is the historic city of Timbuktu in?",
+   "Mali",
+   "Niger",
+   "Chad",
+   "Sudan"
+  ],
+  [
+   "What is the smallest independent country by land area?",
+   "Vatican City",
+   "Monaco",
+   "San Marino",
+   "Liechtenstein"
+  ],
+  [
+   "Machu Picchu, the Inca citadel, is found in which country?",
+   "Peru",
+   "Bolivia",
+   "Ecuador",
+   "Chile"
+  ],
+  [
+   "The Danube River empties into which sea?",
+   "Black Sea",
+   "Baltic Sea",
+   "Caspian Sea",
+   "Adriatic Sea"
+  ],
+  [
+   "Which is the largest island in the world that is not a continent?",
+   "Greenland",
+   "Borneo",
+   "Madagascar",
+   "New Guinea"
+  ],
+  [
+   "Which Moroccan city is known as the Red City?",
+   "Marrakesh",
+   "Tangier",
+   "Rabat",
+   "Fez"
+  ],
+  [
+   "What is the capital of New Zealand?",
+   "Wellington",
+   "Auckland",
+   "Christchurch",
+   "Hamilton"
+  ],
+  [
+   "Which strait separates Spain from Morocco?",
+   "Strait of Gibraltar",
+   "Bosporus",
+   "Strait of Hormuz",
+   "Strait of Malacca"
+  ],
+  [
+   "Which is the deepest lake in the world?",
+   "Lake Baikal",
+   "Lake Superior",
+   "Lake Tanganyika",
+   "Lake Victoria"
+  ],
+  [
+   "Which African country was formerly known as Abyssinia?",
+   "Ethiopia",
+   "Eritrea",
+   "Somalia",
+   "Sudan"
+  ],
+  [
+   "Lake Titicaca lies on the border of Peru and which country?",
+   "Bolivia",
+   "Chile",
+   "Ecuador",
+   "Argentina"
+  ],
+  [
+   "Which is the longest river entirely within Europe?",
+   "Volga",
+   "Danube",
+   "Rhine",
+   "Dnieper"
+  ],
+  [
+   "What is the capital of Myanmar?",
+   "Naypyidaw",
+   "Yangon",
+   "Mandalay",
+   "Bago"
+  ],
+  [
+   "Which country has the only non-rectangular national flag?",
+   "Nepal",
+   "Bhutan",
+   "Sri Lanka",
+   "Laos"
+  ]
+ ]
+}
