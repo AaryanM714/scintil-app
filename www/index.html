@@ -34,18 +34,23 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hist{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:10px}
 .hist i{flex:1;min-width:2px;background:#B7C0CC;border-radius:2px 2px 0 0}.hist i.me{background:var(--grid)}
 .gotchal{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;padding:0 12px}
-.smeter{display:flex;gap:4px;margin:0 0 12px}.smeter i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .12s}.smeter i.on{background:var(--grid)}
+.smeter{display:flex;gap:4px;margin:0 0 12px}.smeter i{flex:1;height:6px;border-radius:3px;background:rgba(15,23,32,.18);transition:background .12s}.smeter i.on{background:var(--glint)}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #gbody.shk{animation:shk .28s ease}body.rm #gbody.shk{animation:none}
 .tcat{text-align:center;color:var(--mute);font-size:14px;font-weight:600;margin-top:6px}
 .tstars{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:14px}
-.tst{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.tst svg{width:30px;height:30px}.tst small{font-size:11px;color:var(--mute);line-height:1.15}
-.tst.s0{opacity:.45}.tst.s1{opacity:.75}
+.tst{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.tst svg{width:30px;height:30px}.tst small{font-size:12px;color:var(--mute);line-height:1.15}
+.tst.s0 svg{opacity:.4}.tst.s1 svg{opacity:.7}
 .hero{position:relative}
 .stray{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;animation:tw 2.4s ease-in-out infinite}
 .stray svg{width:24px;height:24px;fill:var(--glint)}.stray.rare svg{width:30px;height:30px;filter:drop-shadow(0 0 6px var(--glint))}
 @keyframes tw{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
 body.rm .stray{animation:none}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts2:has(>:only-child){grid-template-columns:1fr}.acts2 .btn{min-height:44px;font-size:15px}
+#toast{max-width:calc(100% - 32px);white-space:normal;text-align:center}
+.htop .hs{margin-left:10px}
+.done-banner button{min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 /* ---- Scintil additions ---- */
@@ -766,7 +771,7 @@ function fresh(){
   return {v:3,pro:false,streak:0,best:0,last:null,shields:1,fullDays:0,onboarded:false,seen:{},name:'',theme:'amber',xp:0,
     set:{sound:true,haptics:true,reduce:false,relaxed:false,remind:false,compare:true},
     days:{},log:{},bests:{echo:0,grid:0,pairs:0,sprint:0,odd:0,recall:0,pattern:0},recent:{echo:[],grid:[],pairs:[],sprint:[],odd:[],recall:[],pattern:[]},
-    plays:0,plan:'y',chal:null,base:{echo:[],grid:[],pairs:[],sprint:[],odd:[],recall:[],pattern:[]},xpd:{},fd:{},deck:[],dm:{},cs:{},sd:{},rc:{},fl:[],wk:{},shapes:[],adDay:'',adCount:0,riv:{},tw:{},sp:{},egg:0};
+    plays:0,plan:'y',chal:null,base:{echo:[],grid:[],pairs:[],sprint:[],odd:[],recall:[],pattern:[]},xpd:{},fd:{},deck:[],dm:{},cs:{},sd:{},rc:{},fl:[],wk:{},shapes:[],adDay:'',adCount:0,riv:{},rs:[],tw:{},sp:{},egg:0};
 }
 function load(){
   try{
@@ -781,6 +786,7 @@ function load(){
       j.xp=Math.min(Math.max(0,j.xp),1e6);j.streak=Math.min(Math.max(0,j.streak),9999);j.best=Math.min(Math.max(0,j.best),9999);j.shields=Math.min(Math.max(0,j.shields),2);
       POOL.forEach(function(g){if(!Array.isArray(j.recent[g]))j.recent[g]=[];if(!j.base||typeof j.base!=='object')j.base={};if(!Array.isArray(j.base[g]))j.base[g]=[]});
       if(!Array.isArray(j.shapes))j.shapes=[];
+      if(!Array.isArray(j.rs))j.rs=[];if(j.riv&&typeof j.riv==='object')Object.keys(j.riv).forEach(function(k){if(k.indexOf('k_')!==0)delete j.riv[k]});
       if(j.set&&j.set.rbak!==undefined){j.set.relaxed=!!j.set.rbak;delete j.set.rbak}
       ['fd','cs','sd','rc','riv','tw','sp'].forEach(function(k){if(!j[k]||typeof j[k]!=='object'||Array.isArray(j[k]))j[k]={}});if(!Array.isArray(j.fl))j.fl=[];j.fl=j.fl.slice(-30);
       j.deck=(Array.isArray(j.deck)?j.deck:[]).filter(function(x){return Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string'}).slice(0,200);if(!j.dm||typeof j.dm!=='object'||Array.isArray(j.dm))j.dm={};
@@ -921,7 +927,7 @@ function renderToday(){
   $('#dayDate').textContent=dn[now.getDay()]+', '+mo[now.getMonth()]+' '+now.getDate()+'';
   var L=lvl(S.xp),nt=THEMES.filter(function(t){return t.lv===L.i+2})[0],wp=weekPlayed(),st=effStreak();
   var l14=function(i){return act(dayKey(addDays(-(14-i))))};
-  var ht=n===0?(S.last===dayKey()?'Streak kept for today':(st?'Play a game to keep your streak':'Play a game to start a streak')):(n<3?n+' played, '+(3-n)+' more for the daily goal':'Daily goal done');
+  var ht=n===0?(S.last===dayKey()?'Streak kept for today':(st?'Play a game to keep your streak':'Play a game to start a streak')):(n<3?n+' of 3 played today':'Daily goal done');
   $('#hero').innerHTML='<div class="htop"><span class="hsp" id="glints">'+sparkRow(Math.min(n,3),(justLoaded&&today()[justLoaded]&&n<=3)?n-1:-1)+'</span><span class="hs">'+ht+'</span></div>'+
     '<div class="hsky">'+skyMarkup(14,l14,14,'Your last 14 days',96)+'</div>'+
     '<div class="hlv"><b>Level '+(L.i+1)+' · '+L.name+'</b><span class="tnum">'+S.xp+' sparks</span></div><div class="lvbar"><i style="width:'+Math.round(L.pct*100)+'%"></i></div>'+
@@ -932,9 +938,9 @@ function renderToday(){
   var h2h='';
   if(ch){var w=0,l=0,tt=0;set.forEach(function(g){var r=today()[g];if(!r||ch.t[g]==null)return;var d=g==='pairs'?ch.t[g]-r.score:r.score-ch.t[g];if(d>0)w++;else if(d<0)l++;else tt++});if(w+l+tt>0)h2h='<span>Score so far: you '+w+', '+esc(ch.name)+' '+l+(tt?', tied '+tt:'')+'.</span>'}
   $('#chalBox').innerHTML=ch?'<div class="chal"><b>'+esc(ch.name)+' challenged you.</b><span>Beat their scores in today’s games.</span>'+h2h+'</div>':'';
-  $('#todayList').innerHTML=(open.length?'<h2 class="sect" style="margin:18px 0 0">Pick a game</h2><div class="cards" style="margin-top:12px">'+open.map(function(g){return gcard(g,'',false,g===firstOpen)}).join('')+'</div>':'')+weeklyCard()+focusBox();
+  $('#todayList').innerHTML=weeklyCard()+(open.length?'<h2 class="sect" style="margin:18px 0 0">Pick a game</h2><div class="cards" style="margin-top:12px">'+open.map(function(g){return gcard(g,'',false,g===firstOpen)}).join('')+'</div>':'')+focusBox();
   $('#doneBox').innerHTML=(n>0?'<div class="done-banner"><div><b>'+(n>=3?'Daily goal done.':'Streak kept for today.')+'</b><span>'+(n>=3?n+' games played. ':'Play '+(3-n)+' more for the daily goal. ')+'New challenges in '+countdown()+'.</span></div><button id="shareBtn">Share</button></div>':'')+
-    (played.length?'<h2 class="sect">Played today</h2><div class="cards" style="margin-top:12px">'+played.map(function(g){return gcard(g,'',false,false)}).join('')+'</div>':'')+'<button class="gotchal" id="gotChal">Got a challenge from a friend?</button>';
+    (played.length?'<h2 class="sect">Played today</h2><div class="cards" style="margin-top:12px">'+played.map(function(g){return gcard(g,'',false,false)}).join('')+'</div>':'')+'';
   if(n>0)$('#shareBtn').onclick=copyShare;var gc=$('#gotChal');if(gc)gc.onclick=chalEntry;
   $$('#todayList .fchips button').forEach(function(b){b.onclick=function(){startFocus(+b.dataset.m,($('#fTag').value||'').trim())}});
   var db=$('#dueBtn');if(db)db.onclick=function(){startGame('recall','cards','due')};
@@ -1072,7 +1078,7 @@ function openSettings(){
   el.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><div class="top"><div class="nm" style="flex:1">Settings</div><button class="iconbtn" id="setX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<div style="margin-top:6px">'+
     '<div class="set-row"><div class="t"><b>Your name</b><small>Shown to friends you challenge</small></div><input id="setName" maxlength="16" value="'+esc(S.name)+'" placeholder="Optional" aria-label="Your name"></div>'+
-    sw('compare','Compare my scores','Sends your score, with no name or account, so you can see how you did against other players',S.set.compare!==false)+
+    sw('compare','Compare my scores','Sends the game, day and your score. No name or account. Your IP address is visible to our host while it is sent.',S.set.compare!==false)+
     sw('sound','Sound','Tones in Echo and answer feedback',S.set.sound)+
     sw('music','Ambient music','Calm background music, quieter during games',S.set.music!==false)+
     sw('haptics','Haptics','Vibration on taps',S.set.haptics)+
@@ -1152,7 +1158,7 @@ function howto(g,go){
 function startGame(g,mode,opt){
   if(G)G.alive=false;
   if(mode==='cards'&&opt==='mine'&&(S.deck||[]).length<6){deckEditor();return}
-  var chO=mode==='chal'?opt:null;
+  var chO=mode==='chal'?opt:null;if(chO&&!chO.tier)chO.tier=dowTier();
   G={id:g,mode:mode,deckName:chO?'mixed':(opt||'mixed'),alive:true,over:false,finish:null,started:false,t0:0,day:dayKey(),chal:chO,seed:chO?chO.seed>>>0:0};
   if(chO){if(S.set.rbak===undefined)S.set.rbak=!!S.set.relaxed;S.set.relaxed=!!chO.r}
   try{history.pushState({o:1},'')}catch(e){}
@@ -1171,7 +1177,8 @@ var curDay=dayKey();
 function chkDay(){if(dayKey()!==curDay){curDay=dayKey();if(!G)render()}}
 setInterval(chkDay,30000);document.addEventListener('visibilitychange',chkDay);
 function leave(){noiseOff();if(S.set.rbak!==undefined){S.set.relaxed=!!S.set.rbak;delete S.set.rbak;save()}if(G)G.alive=false;G=null;$('#game').hidden=true;$('#game').style.background='';$('#sheet').hidden=true;try{Amb.sync()}catch(e){}render()}
-function seed(g){return (dayNum()*7919+({echo:11,grid:23,pairs:37,sprint:51,odd:67,recall:79,pattern:83})[g])>>>0}
+function seedAt(g,dn){return (dn*7919+({echo:11,grid:23,pairs:37,sprint:51,odd:67,recall:79,pattern:83})[g])>>>0}
+function seed(g){return seedAt(g,dayNum())}
 function gseed(g){return G.mode==='daily'?seed(g):(G.mode==='chal'?G.seed:((Math.random()*4e9)>>>0))}
 function rnd(g){return rng(gseed(g))}
 
@@ -1196,7 +1203,7 @@ function countUp(el,to,ms){
 
 function finishGame(g,res){
   if(!G||G.over)return;
-  G.over=true;G.alive=false;$('#modal').hidden=true;res.relaxed=!!S.set.relaxed;
+  G.over=true;G.alive=false;$('#modal').hidden=true;res.relaxed=!!S.set.relaxed;res.dt=(G.mode==='chal'&&G.chal&&G.chal.tier)||dowTier();
   if(G.mode==='daily'&&(res.void||(g!=='echo'&&g!=='pairs'&&g!=='recall'&&res.score<=0))){toast('No score yet, so this game did not count.');leave();return}
   var daily=G.mode==='daily',set=todaySet(G.day),inSet=set.indexOf(g)>-1;
   if(daily){
@@ -1258,7 +1265,8 @@ function openResult(g,fresh,res){
   if(res.milestone)more.unshift('<b>'+res.milestone+'-day streak.</b>');
   more=more.concat(res.more);
   var cl=daily?chalLine(g,res):'';if(cl)more.push(cl);
-  if(cr){var rc=cr.rec;more.push((cr.diff>0?'<b>You beat '+esc(cr.name)+'</b> ('+cr.theirs+') by '+Math.abs(cr.diff)+'.':(cr.diff===0?'You tied '+esc(cr.name)+' at '+cr.theirs+'.':esc(cr.name)+' wins by '+Math.abs(cr.diff)+' ('+cr.theirs+').'))+' Record: you '+rc.w+', '+esc(cr.name)+' '+rc.l+(rc.t?', tied '+rc.t:'')+'.')}
+  if(cr){var rc=cr.rec,nm=esc(cr.name),ad=Math.abs(cr.diff),ser=rc.w===rc.l?'Series tied '+rc.w+' to '+rc.l:(rc.w>rc.l?'You lead '+rc.w+' to '+rc.l:nm+' leads '+rc.l+' to '+rc.w);
+    more.unshift('<b>'+(cr.diff>0?'You win by '+ad:(cr.diff===0?'It is a tie':nm+' wins by '+ad))+'.</b> You '+res.big+', '+nm+' '+cr.theirs+(g==='pairs'?' moves':'')+'. '+ser+'.')}
   if(res.earnedShield)more.push('You earned a <b>streak shield</b>.');
   if(res.shape)more.push('New constellation: <b>'+res.shape+'</b>. Find it in Your sky.');
   var gainHTML='',xpHTML='',lvHTML='';
@@ -1267,22 +1275,22 @@ function openResult(g,fresh,res){
     var L1=lvl(res.xp1),L0=lvl(res.xp0),p0=(L1.i===L0.i?L0.pct:0),p1=L1.pct;
     xpHTML='<div class="xp"><div class="xpt"><b>'+L1.name+'</b><span class="tnum">'+res.xp1+(L1.next?' / '+L1.next:'')+' sparks</span></div><div class="lvbar"><i id="xpFill" style="width:'+Math.round((anim?p0:p1)*100)+'%"></i></div></div>';
     if(res.levelUp)lvHTML='<div class="lvup'+(anim?' hid':'')+'" id="lvup" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+SPARK+'"/></svg><div><b>Level up: '+res.levelUp+'</b><small>'+(res.unlock?'Unlocked the '+res.unlock+' spark color. Find it in Your sky.':'Keep going.')+'</small></div></div>';
-  }else if(!daily){gainHTML='<p class="ln" style="margin-top:14px">'+(cardsMode?'Study rounds':(chalMode?'Challenge rounds':'Practice rounds'))+' earn no sparks.</p>'}
+  }else if(!daily){gainHTML='<p class="ln" style="margin-top:14px">'+(cardsMode?'Study rounds':(chalMode?'Challenges':'Practice rounds'))+' earn no sparks.</p>'}
   sh.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+GAMES[g].name+' result"><div class="top"><span class="gdot" style="background:'+GAMES[g].t+'">'+thumb(g)+'</span><div><div class="nm">'+GAMES[g].name+'</div><div class="sub" style="margin-top:3px;font-size:14px">'+(fresh&&!daily?(cardsMode?'Deck: '+deckLabel(dkn):(chalMode?(cr?'Challenge from '+esc(cr.name):'Your challenge round'):'Practice round')):'Today’s challenge')+'</div></div></div>'+
     '<div class="big tnum"><span id="rBig">'+(anim?'0':res.big)+'</span><small>'+res.unit+'</small></div>'+more.map(function(l){return '<div class="ln">'+l+'</div>'}).join('')+
     (daily?'<div id="pctBox"></div>':'')+gainHTML+xpHTML+lvHTML+
     (daily?'<div class="gl">'+sparkRow(Math.min(n,3),(fresh&&n<=3)?n-1:-1)+'<span>'+(n>=3?'Daily goal done \u00b7 '+n+' games today':n+' of 3 for the daily goal')+'</span></div>':'')+
-    '<div class="acts"><button class="btn" id="rBack">Back to today</button>'+((daily||chalMode)&&!cardsMode?'<button class="btn ghost" id="rChal" style="background:var(--paper)">'+(cr?'Rematch '+esc(cr.name):'Challenge a friend')+'</button>':'')+(all?'<button class="btn ghost" id="rCopy" style="background:var(--paper)">Share my day</button>':'')+(chalMode?'':'<button class="btn ghost" id="rPrac" style="background:var(--paper)">'+(cardsMode?'Study again':'Practice round'+(S.pro||CAP?'':' <small>Starts with a short ad</small>'))+'</button>')+'</div></div>';
+    '<div class="acts"><button class="btn" id="rBack">Back to today</button>'+((daily||chalMode)&&!cardsMode?'<button class="btn ghost" id="rChal" style="background:var(--paper)">'+(cr?'Rematch '+esc(cr.name):'Challenge a friend')+'</button>':'')+'<div class="acts2">'+(all?'<button class="btn ghost" id="rCopy" style="background:var(--paper)">Share my day</button>':'')+(chalMode?'':'<button class="btn ghost" id="rPrac" style="background:var(--paper)">'+(cardsMode?'Study again':'Practice round')+'</button>')+'</div></div></div>';
   $('#rBack').onclick=function(){closeResult()};
   var rp=$('#rPrac');if(rp)rp.onclick=function(){sh.hidden=true;if(G){G.alive=false;G=null}$('#game').hidden=true;render();if(cardsMode)startGame('recall','cards',dkn);else practice(g)};
   if(all)$('#rCopy').onclick=copyShare;
   var rch=$('#rChal');
   if(rch)rch.onclick=function(){
-    if(daily)sendChallenge(g,res,seed(g));
-    else if(cr)startGameFromResult(g,{seed:(Math.random()*4e9)>>>0,score:null,name:cr.name,r:!!S.set.relaxed});
+    if(daily)sendChallenge(g,res,seedAt(g,playDn(fresh)));
+    else if(cr)startGameFromResult(g,{seed:(Math.random()*4e9)>>>0,score:null,name:cr.name,r:!!S.set.relaxed,tier:(G.chal&&G.chal.tier)||dowTier()});
     else sendChallenge(g,res,G.seed,G.chal&&G.chal.name);
   };
-  if(daily)pctFill(g,res,'today',dayNum(),fresh);
+  if(daily)pctFill(g,res,'today',playDn(fresh),fresh);
   if(anim){
     countUp($('#rBig'),+res.big,700);
     var rows=$$('#gain .gr'),k=0;
@@ -1308,7 +1316,7 @@ function shareBox(t){var m=$('#modal');m.hidden=false;m.innerHTML='<div class="d
 function copyShare(){
   if(!S.name){
     var m=$('#modal');m.hidden=false;
-    m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Your name"><h3>What should friends call you?</h3><p>Your name shows on the challenge you send.</p><input id="nmIn" maxlength="16" aria-label="Your name" style="width:100%;min-height:44px;border:1.5px solid #7C8795;border-radius:12px;padding:0 12px;font:inherit;margin-top:6px"><div class="acts"><button class="btn ghost" id="nmNo" style="background:var(--paper)">Skip</button><button class="btn" id="nmOk">Save and share</button></div></div>';
+    m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Your name"><h3>Add your name</h3><p>Friends see it on your challenge.</p><input id="nmIn" maxlength="16" placeholder="First name" aria-label="Your name" style="width:100%;min-height:44px;border:1.5px solid #7C8795;border-radius:12px;padding:0 12px;font:inherit;margin-top:6px"><div class="acts"><button class="btn ghost" id="nmNo" style="background:var(--paper)">Skip</button><button class="btn" id="nmOk">Save and share</button></div></div>';
     var go=function(v){S.name=(v||'').trim().slice(0,16);save();m.hidden=true;copyShare2()};
     $('#nmOk').onclick=function(){go($('#nmIn').value)};$('#nmNo').onclick=function(){go('A friend')};
     try{$('#nmIn').focus()}catch(e){}return;
@@ -1336,19 +1344,21 @@ function apiPost(b,p,s){
     .then(function(r){clearTimeout(t);return r.ok?r.json():null}).catch(function(){clearTimeout(t);return null});
 }
 function pctCalc(b,v,s){
-  var c=BD[b],i=Math.min(c.n-1,Math.floor(s/c.w)),bins=v.b.slice(),others=v.n-1,worse=0,k;
+  var c=BD[b],i=Math.min(c.n-1,Math.floor(s/c.w)),bins=v.b.slice(),others=v.n-1,worse=0,better=0,k;
   bins[i]=Math.max(0,bins[i]-1);
   if(others<1)return {n:v.n,b:v.b,i:i,p:null};
-  for(k=0;k<c.n;k++){if(k===i)worse+=bins[k]*.5;else if(c.lo?k>i:k<i)worse+=bins[k]}
-  return {n:v.n,b:v.b,i:i,p:Math.round(worse/others*100)};
+  for(k=0;k<c.n;k++){if(k===i)worse+=bins[k]*.5;else if(c.lo?k>i:k<i)worse+=bins[k];else better+=bins[k]}
+  return {n:v.n,b:v.b,i:i,p:Math.round(worse/others*100),r:better+1};
 }
 function pctHTML(P,when){
   if(!P)return '';
+  P={n:P.n|0,b:P.b,i:P.i|0,p:P.p===null?null:(P.p|0),r:P.r|0};
   if(P.p===null)return '<div class="pct"><b>You are the first player '+when+'.</b><small>Everyone’s scores show up here as they play.</small></div>';
+  if(P.n<20)return '<div class="pct"><b>You are number '+P.r+' of '+P.n+' so far.</b><small>More scores arrive '+(when==='today'?'through the day':'through the week')+'. Scores are anonymous.</small></div>';
   var mx=Math.max.apply(null,P.b)||1,lo=0,hi=P.b.length-1;
   while(lo<hi&&!P.b[lo]&&lo!==P.i)lo++;while(hi>lo&&!P.b[hi]&&hi!==P.i)hi--;
   var bars=P.b.slice(lo,hi+1).map(function(v,k){return '<i'+(lo+k===P.i?' class="me"':'')+' style="height:'+Math.max(4,Math.round(v/mx*100))+'%"></i>'}).join('');
-  return '<div class="pct"><b>You beat '+P.p+'% of players '+when+'.</b><div class="hist" role="img" aria-label="Spread of scores. Your score is highlighted.">'+bars+'</div><small>'+P.n+(P.n===1?' player':' players')+' so far. Scores are anonymous.</small></div>';
+  return '<div class="pct"><b>'+(P.p>=100?'Top score '+when+' so far.':'You beat '+P.p+'% of people who played '+when+'.')+'</b><div class="hist" role="img" aria-label="'+(P.p>=100?'Your score is the highest so far.':'Your score is higher than '+P.p+' percent of scores.')+'">'+bars+'</div><small>'+P.n+' people so far. Scores are anonymous.</small></div>';
 }
 function pctFill(g,res,when,per,fresh){
   var box=$('#pctBox');if(!box)return;
@@ -1359,63 +1369,68 @@ function pctFill(g,res,when,per,fresh){
   apiPost(g,per,s).then(function(v){
     if(!v||!Array.isArray(v.b)||v.b.length!==BD[g].n||!(v.n>0))return;
     res.pct=pctCalc(g,v,s);save();
-    var b2=$('#pctBox');if(b2&&!$('#sheet').hidden)b2.innerHTML=pctHTML(res.pct,when);
+    var b2=$('#pctBox');if(b2&&b2===box&&!$('#sheet').hidden)b2.innerHTML=pctHTML(res.pct,when);
   });
 }
 
 var LAND=API+'/c/';
 function cleanName(n){return String(n||'').replace(/[^A-Za-z0-9 .'_-]/g,'').trim().slice(0,16)}
-function chalCode(g,sd,score,name,r){
-  var nm=cleanName(name)||'A friend',s=(sd>>>0).toString(36),f=r?'r':'n';
+function chalCode(g,sd,score,name,r,tier){
+  var nm=cleanName(name)||'A friend',s=(sd>>>0).toString(36),f=(r?'r':'n')+Math.min(3,Math.max(1,tier||2));
   return [g,s,score,f,nm,chk(g+s+score+f+nm).slice(0,5)].join('~');
 }
 function parseChal(p){
   var f=String(p||'').trim().split('~');
-  if(f.length!==6||POOL.indexOf(f[0])<0||!/^[0-9a-z]{1,7}$/.test(f[1])||!/^\d{1,5}$/.test(f[2])||(f[3]!=='r'&&f[3]!=='n')||!/^[A-Za-z0-9 .'_-]{1,16}$/.test(f[4]))return null;
+  if(f.length!==6||POOL.indexOf(f[0])<0||!/^[0-9a-z]{1,7}$/.test(f[1])||!/^\d{1,5}$/.test(f[2])||!/^[rn][1-3]$/.test(f[3])||!/^[A-Za-z0-9 .'_-]{1,16}$/.test(f[4])||/^(__proto__|constructor|prototype)$/i.test(f[4]))return null;
   if(chk(f[0]+f[1]+f[2]+f[3]+f[4]).slice(0,5)!==f[5])return null;
-  return {g:f[0],seed:parseInt(f[1],36)>>>0,score:+f[2],r:f[3]==='r',name:f[4]};
+  return {g:f[0],seed:parseInt(f[1],36)>>>0,score:+f[2],r:f[3].charAt(0)==='r',tier:+f[3].charAt(1),name:f[4]};
 }
 function findChal(text){
   var t=String(text||'');try{t=decodeURIComponent(t)}catch(e){}
-  var m=t.match(/[a-z]+~[0-9a-z]+~\d+~[rn]~[A-Za-z0-9 .'_-]{1,16}~[0-9a-z]{5}/);
+  var m=t.match(/[a-z]+~[0-9a-z]+~\d+~[rn][1-3]~[A-Za-z0-9 .'_-]{1,16}~[0-9a-z]{5}/);
   return m?parseChal(m[0]):null;
 }
 function askName(cb){
   if(S.name){cb();return}
   var m=$('#modal');m.hidden=false;
-  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Your name"><h3>What should friends call you?</h3><p>Your name shows on the challenge you send.</p><input id="nmIn" maxlength="16" aria-label="Your name" style="width:100%;min-height:44px;border:1.5px solid #7C8795;border-radius:12px;padding:0 12px;font:inherit;margin-top:6px"><div class="acts"><button class="btn ghost" id="nmNo" style="background:var(--paper)">Skip</button><button class="btn" id="nmOk">Save and send</button></div></div>';
+  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Your name"><h3>Add your name</h3><p>Friends see it on your challenge.</p><input id="nmIn" maxlength="16" placeholder="First name" aria-label="Your name" style="width:100%;min-height:44px;border:1.5px solid #7C8795;border-radius:12px;padding:0 12px;font:inherit;margin-top:6px"><div class="acts"><button class="btn ghost" id="nmNo" style="background:var(--paper)">Skip</button><button class="btn" id="nmOk">Save and send</button></div></div>';
   var go=function(v){S.name=cleanName(v)||'A friend';save();m.hidden=true;cb()};
   $('#nmOk').onclick=function(){go($('#nmIn').value)};$('#nmNo').onclick=function(){go('A friend')};
   try{$('#nmIn').focus()}catch(e){}
 }
+function playDn(fresh){return fresh&&G&&G.day?dayNum()-daysBetween(G.day,dayKey()):dayNum()}
+function beatText(g,res){return g==='pairs'?'Beat '+res.big+' moves or fewer':'Beat '+res.big+' '+res.unit}
 function sendChallenge(g,res,sd,toName){
   askName(function(){
-    var code=chalCode(g,sd,Math.round(res.score),S.name,res.relaxed),G0=GAMES[g];
-    var txt=(toName?toName+', rematch? ':'')+S.name+' challenged you in '+G0.name+' on Scintil. Score to beat: '+res.big+' '+res.unit+'. You both get the exact same round.\n'+LAND+'?p='+code+'\nCode: '+code;
+    var code=chalCode(g,sd,Math.round(res.score),S.name,res.relaxed,res.dt||dowTier()),G0=GAMES[g];
+    var txt=S.name+' challenged you in '+G0.name+' on Scintil. '+beatText(g,res)+'. Same round for both of you.\n'+LAND+'?p='+encodeURIComponent(code)+'\nIf the link does not open, paste this code in Scintil: '+code;
     if(CAP&&NP.Share){NP.Share.share({text:txt}).catch(function(){});return}
     if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
     try{navigator.clipboard.writeText(txt).then(function(){toast('Copied. Send it to a friend.')},function(){shareBox(txt)})}catch(e){shareBox(txt)}
   });
 }
-function offerChal(c){
-  if(G&&G.alive&&!G.over)return;
-  var G0=GAMES[c.g],m=$('#modal'),rv=S.riv&&S.riv[c.name];
+function layerOpen(){return ['#setsheet','#intro','#inter','#rew'].some(function(q){var e=$(q);return e&&!e.hidden})}
+function offerChal(c,t){
+  if(G&&G.alive&&!G.over){toast('Finish this game first, then open the challenge.');return}
+  if(layerOpen()&&(t||0)<12){setTimeout(function(){offerChal(c,(t||0)+1)},1200);return}
+  var G0=GAMES[c.g],m=$('#modal'),rv=S.riv&&S.riv['k_'+c.name];
   m.hidden=false;
-  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Challenge"><h3>'+esc(c.name)+' challenged you</h3><p>'+G0.name+'. Score to beat: <b>'+c.score+'</b>. You both get the exact same round.'+(rv?' Record against '+esc(c.name)+': you '+rv.w+', them '+rv.l+'.':'')+'</p><div class="acts"><button class="btn ghost" id="chNo" style="background:var(--paper)">Not now</button><button class="btn" id="chGo">Play</button></div></div>';
+  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Challenge"><h3>'+esc(c.name)+' challenged you</h3><p>'+G0.name+'. '+beatText(c.g,{big:c.score,unit:{echo:'in a row',grid:'points',sprint:'points',odd:'points',recall:'points',pattern:'points'}[c.g]||'points'})+'. Same round for both of you.'+(rv?' Series so far: you '+rv.w+', them '+rv.l+'.':'')+'</p><div class="acts"><button class="btn ghost" id="chNo" style="background:var(--paper)">Not now</button><button class="btn" id="chGo">Play</button></div></div>';
   $('#chNo').onclick=function(){m.hidden=true};
-  $('#chGo').onclick=function(){m.hidden=true;$('#sheet').hidden=true;startGame(c.g,'chal',{seed:c.seed,score:c.score,name:c.name,r:c.r})};
+  $('#chGo').onclick=function(){m.hidden=true;$('#sheet').hidden=true;$('#setsheet').hidden=true;startGame(c.g,'chal',{seed:c.seed,score:c.score,name:c.name,r:c.r,tier:c.tier})};
 }
 function chalEntry(){
   var m=$('#modal');m.hidden=false;
-  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Enter a challenge"><h3>Got a challenge?</h3><p>Paste the message or code your friend sent you.</p><textarea id="chIn" rows="3" aria-label="Challenge code" style="width:100%;margin-top:10px;font:inherit;padding:10px;border:1.5px solid #7C8795;border-radius:12px"></textarea><div class="acts"><button class="btn ghost" id="chX" style="background:var(--paper)">Cancel</button><button class="btn" id="chOk">Open</button></div></div>';
+  m.innerHTML='<div class="dlg" role="dialog" aria-modal="true" aria-label="Enter a challenge"><h3>Have a challenge code?</h3><p>Paste the message or code your friend sent you.</p><textarea id="chIn" rows="3" aria-label="Challenge code" style="width:100%;margin-top:10px;font:inherit;padding:10px;border:1.5px solid #7C8795;border-radius:12px"></textarea><p id="chErr" role="alert" style="color:#B3261E;font-size:14px;margin-top:6px"></p><div class="acts"><button class="btn ghost" id="chX" style="background:var(--paper)">Cancel</button><button class="btn" id="chOk">Open challenge</button></div></div>';
   $('#chX').onclick=function(){m.hidden=true};
-  $('#chOk').onclick=function(){var c=findChal($('#chIn').value);if(!c){toast('That code did not work. Check it and try again.');return}m.hidden=true;offerChal(c)};
+  $('#chOk').onclick=function(){var c=findChal($('#chIn').value);if(!c){$('#chErr').textContent='That code did not work. Paste the whole message or just the code.';return}m.hidden=true;offerChal(c)};
   try{$('#chIn').focus()}catch(e){}
 }
 function chalDone(g,res){
   var ch=G.chal;if(!ch||ch.score==null)return;
-  var diff=g==='pairs'?ch.score-res.score:res.score-ch.score,rv=(S.riv=S.riv||{})[ch.name]=S.riv[ch.name]||{w:0,l:0,t:0};
-  if(diff>0)rv.w++;else if(diff<0)rv.l++;else rv.t++;
+  var diff=g==='pairs'?ch.score-res.score:res.score-ch.score,key='k_'+ch.name,id=g+'|'+ch.seed+'|'+ch.score+'|'+ch.name;S.riv=S.riv||{};S.rs=S.rs||[];
+  var rv=S.riv[key]=S.riv[key]||{w:0,l:0,t:0};
+  if(S.rs.indexOf(id)<0){S.rs.push(id);if(S.rs.length>60)S.rs.shift();if(diff>0)rv.w++;else if(diff<0)rv.l++;else rv.t++}
   res.chalRes={name:ch.name,theirs:ch.score,diff:diff,rec:{w:rv.w,l:rv.l,t:rv.t}};
   var keys=Object.keys(S.riv);if(keys.length>40)delete S.riv[keys[0]];
   save();
@@ -1433,21 +1448,22 @@ function triviaSet(w){
   });
   return shuffle(out,rng((w+1000)*104729+7));
 }
-function starsInline(c){return c.map(function(v){return v===2?'★':(v===1?'⯨':'☆')}).join('')}
+function starsInline(c){return c.map(function(v){return v===2?'★':'☆'}).join('')}
 function starsHTML(c){
   return '<div class="tstars">'+TCAT.map(function(t,i){var v=c[i]||0;return '<span class="tst s'+v+'" role="img" aria-label="'+t[1]+': '+v+' of 2 right">'+spark(v===2?'on':'off')+'<small>'+t[1]+'</small></span>'}).join('')+'</div>';
 }
 function weeksLeft(){var d=7-(((dayNum()-4)%7)+7)%7;return d===1?'tomorrow':'in '+d+' days'}
 function weeklyCard(){
-  var w=weekNum(),rec=S.tw[w],G0=GAMES.trivia;
-  var h2='<h2 class="sect">This week</h2><div class="cards" style="margin-top:12px">';
-  if(rec)return h2+'<button class="gcard done" data-g="trivia"><span class="gmeta"><span class="th" style="background:'+G0.t+'">'+thumb('trivia')+'</span><span class="t"><span class="n">Weekly trivia</span><span class="d">'+starsInline(rec.c)+' New set '+weeksLeft()+'.</span></span><span class="res tnum"><b>'+rec.score+'</b>pts</span></span></button></div>';
-  return h2+'<button class="gcard" data-g="trivia"><span class="art" style="background:'+G0.t+'">'+ART.trivia()+'<span class="gtag">New every Monday</span></span><span class="gmeta"><span class="t"><span class="n">Weekly trivia</span><span class="d">'+G0.desc+'</span></span><span class="play primary">Play</span></span></button></div>';
+  var w=weekNum(),rec=S.tw[w],G0=GAMES.trivia,th='<span class="th" style="background:'+G0.t+'">'+thumb('trivia')+'</span>';
+  var h='<div class="cards" style="margin-top:16px"><button class="gcard done" data-g="trivia"><span class="gmeta">'+th+'<span class="t"><span class="n">Weekly trivia</span><span class="d">';
+  if(rec)h+=rec.c.filter(function(v){return v===2}).length+' of 6 topics perfect. New set '+weeksLeft()+'.</span></span><span class="res tnum"><b>'+rec.score+'</b>pts</span>';
+  else h+='12 questions, 6 topics. Same set for everyone.</span></span><span class="play primary">Play</span>';
+  return h+'</span></button></div><button class="gotchal" id="gotChal">Have a challenge code?</button>';
 }
 function triviaOpen(){var rec=S.tw[weekNum()];if(rec)openTriviaResult(rec,false,true);else startGame('trivia','weekly')}
 function trivia(){
   var me=G,body=$('#gbody'),w=weekNum(),weekly=me.mode==='weekly',qs=triviaSet(weekly?w:w-1-Math.floor(Math.random()*14)),i=0,score=0,right=[0,0,0,0,0,0],ended=false,locked=false,Q=15000,tq=0,tm=null,nright=0;
-  body.innerHTML='<div class="tbar"><i id="tT"></i></div><div class="tcat" id="tC"></div><div class="rterm" id="tQ" style="font-size:22px;line-height:1.25"></div><div id="tO"></div><div class="status" id="tS" style="font-size:18px;margin-top:14px;min-height:24px"></div>';
+  body.innerHTML='<div class="tbar"><i id="tT"></i></div><div class="tcat" id="tC"></div><div class="rterm" id="tQ" style="font-size:22px;line-height:1.25"></div><div id="tO"></div><div class="status" id="tS" aria-live="polite" style="font-size:18px;margin-top:14px;min-height:24px"></div>';
   function meta(){$('#gMeta').textContent=Math.min(i+1,qs.length)+' of '+qs.length}
   function next(){
     if(i>=qs.length)return end();
@@ -1459,6 +1475,7 @@ function trivia(){
     tq=Date.now();
   }
   function answer(ok,b,correct){
+    if(weekly&&!S.tw[w]){S.tw[w]={score:0,c:[0,0,0,0,0,0],n:0,open:1};save()}
     locked=true;var left=Math.max(0,Q-(Date.now()-tq)),q=qs[i];
     $$('#tO .ropt').forEach(function(x){x.disabled=true;if(x.textContent===correct)x.classList.add('ok')});
     if(ok){var p=100+Math.round(50*left/Q);score+=p;right[q[0]]++;nright++;if(b)b.classList.add('ok');$('#tS').textContent='+'+p;tone(5,110);buzz(10);if(b)burst(b,6)}
@@ -1474,7 +1491,7 @@ function trivia(){
       S.plays++;save();
     }
     finishedCount++;
-    openTriviaResult(rec,true,weekly);
+    openTriviaResult(rec,true,weekly,w);
   }
   me.finish=function(){if(!ended){i=qs.length;end()}};
   next();
@@ -1485,10 +1502,10 @@ function trivia(){
     if(left<=0)answer(false,null,qs[i][2]);
   },100);
 }
-function openTriviaResult(rec,fresh,weekly){
+function openTriviaResult(rec,fresh,weekly,w){
   var sh=$('#sheet');sh.hidden=false;
-  var w=weekNum(),G0=GAMES.trivia;
-  sh.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Weekly trivia result"><div class="top"><span class="gdot" style="background:'+G0.t+'">'+thumb('trivia')+'</span><div><div class="nm">Weekly trivia</div><div class="sub" style="margin-top:3px;font-size:14px">'+(weekly?'This week’s set. New set '+weeksLeft()+'.':'Practice round. Not on the board.')+'</div></div></div>'+
+  var G0=GAMES.trivia;if(w==null)w=weekNum();
+  sh.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Weekly trivia result"><div class="top"><span class="gdot" style="background:'+G0.t+'">'+thumb('trivia')+'</span><div><div class="nm">Weekly trivia</div><div class="sub" style="margin-top:3px;font-size:14px">'+(weekly?'Same questions for everyone.':'Practice set. Not on the board.')+'</div></div></div>'+
     '<div class="big tnum"><span>'+rec.score+'</span><small>points</small></div><div class="ln"><b>'+(rec.n!=null?rec.n:rec.c.reduce(function(a,b){return a+b},0))+' of 12</b> right.</div>'+starsHTML(rec.c)+
     (weekly?'<div id="pctBox"></div>':'')+
     '<div class="acts"><button class="btn" id="rBack">Back to today</button>'+(weekly?'<button class="btn ghost" id="rCopy" style="background:var(--paper)">Share my score</button>':'')+'<button class="btn ghost" id="rPrac" style="background:var(--paper)">Play a practice set</button></div></div>';
@@ -1500,7 +1517,7 @@ function openTriviaResult(rec,fresh,weekly){
     if(navigator.share){navigator.share({text:txt}).catch(function(){});return}
     try{navigator.clipboard.writeText(txt).then(function(){toast('Copied. Send it to a friend.')},function(){shareBox(txt)})}catch(e){shareBox(txt)}
   };
-  $('#rPrac').onclick=function(){sh.hidden=true;if(G){G.alive=false;G=null}$('#game').hidden=true;startGame('trivia','practice')};
+  $('#rPrac').onclick=function(){sh.hidden=true;if(G){G.alive=false;G=null}$('#game').hidden=true;practice('trivia')};
   if(weekly){rec.score=rec.score;pctFill('trivia',rec,'this week',w,fresh)}
 }
 
@@ -1509,13 +1526,14 @@ function strayInit(){
   var h=$('#hero');if(!h)return;var old=h.querySelector('.stray');if(old)old.remove();
   if(S.sp.d===dayKey())return;
   var dn=dayNum(),rare=dn%7===3,b=document.createElement('button');
-  b.className='stray'+(rare?' rare':'');b.style.left=(12+(dn*37)%70)+'%';b.style.top=(34+(dn*53)%24)+'%';
+  b.className='stray'+(rare?' rare':'');b.style.left=(12+(dn*37)%58)+'%';b.style.top=(34+(dn*53)%24)+'%';
   b.setAttribute('aria-label',rare?'A shooting star. Tap to catch it.':'A stray spark. Tap to catch it.');b.innerHTML=spark('on');
   b.onclick=function(){
+    if(S.sp.d===dayKey())return;b.disabled=true;
     S.sp.d=dayKey();S.sp.n=(S.sp.n||0)+1;if(rare)S.sp.r=(S.sp.r||0)+1;
     var g=rare?10:3;S.xp+=g;S.xpd[dayKey()]=(S.xpd[dayKey()]||0)+g;save();
     burst(b,rare?12:7);tone(rare?9:6,160);buzz(15);
-    toast((rare?'A shooting star. ':'Stray spark caught. ')+'+'+g+' sparks. '+S.sp.n+' caught so far.');
+    toast((rare?'A shooting star. ':'Caught a stray spark. ')+'+'+g+' sparks.');
     setTimeout(render,450);
   };
   h.appendChild(b);
@@ -1883,11 +1901,11 @@ function sprintProblem(sd,tier,k){
 }
 function sprint(){
   var me=G,body=$('#gbody'),TOTAL=secs(),sd=gseed('sprint');
-  var tier=dowTier(),k=0,score=0,streak=0,bestStreak=0,correct=0,wrong=0,upRun=0,maxTier=tier,started=Date.now(),ended=false,cur=null,lock=false;
-  body.innerHTML='<div class="tbar"><i id="sT"></i></div><div class="smeter" id="sM" aria-hidden="true">'+'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'+'</div><div class="prob tnum" id="sP" aria-live="polite"></div><div class="choices" id="sC"></div><div class="status" id="sS" style="font-size:18px;margin-top:22px;min-height:24px"></div>';
+  var tier=me.mode==='chal'?me.chal.tier:dowTier(),k=0,score=0,streak=0,bestStreak=0,correct=0,wrong=0,upRun=0,maxTier=tier,started=Date.now(),ended=false,cur=null,lock=false;
+  body.innerHTML='<div class="tbar"><i id="sT"></i></div><div class="smeter" id="sM" role="img" aria-label="Streak 0 of 10">'+'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'+'</div><div class="prob tnum" id="sP" aria-live="polite"></div><div class="choices" id="sC"></div><div class="status" id="sS" style="font-size:18px;margin-top:22px;min-height:24px"></div>';
   var best0=S.bests.sprint||0,beat=false;
   function meta(){var g=$('#gMeta');g.textContent=score;g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump');
-    $$('#sM i').forEach(function(x,k){x.classList.toggle('on',k<Math.min(10,streak))});
+    $$('#sM i').forEach(function(x,k){x.classList.toggle('on',k<Math.min(10,streak))});$('#sM').setAttribute('aria-label','Streak '+Math.min(10,streak)+' of 10');
     if(!beat&&best0>0&&score>best0&&me.mode==='daily'){beat=true;$('#sS').textContent='New best';burst(g,8);tone(8,160);buzz([15,25,15]);var bd=$('#gbody');bd.classList.remove('shk');void bd.offsetWidth;bd.classList.add('shk')}}
   function next(){
     cur=sprintProblem(sd,tier,k++);lock=false;
@@ -2041,7 +2059,7 @@ function patRound(sd,lv,k){
 }
 function pattern(){
   var me=G,body=$('#gbody'),TOTAL=secs(),sd=gseed('pattern');
-  var lv=Math.min(dowTier(),3),k=0,score=0,correct=0,wrong=0,run=0,maxLv=lv,started=Date.now(),ended=false,cur=null,lock=false;
+  var lv=Math.min(me.mode==='chal'?me.chal.tier:dowTier(),3),k=0,score=0,correct=0,wrong=0,run=0,maxLv=lv,started=Date.now(),ended=false,cur=null,lock=false;
   body.innerHTML='<div class="tbar"><i id="pT"></i></div><div class="status" style="font-size:20px">What comes next?</div><div class="pseq tnum" id="pQ" aria-live="polite"></div><div class="choices" id="pC"></div><div class="status" id="pS" style="font-size:16px;margin-top:22px;min-height:24px"></div>';
   function meta(){var g=$('#gMeta');g.textContent=score;g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}
   function next(){
@@ -2111,7 +2129,7 @@ function oddCell(info,isOdd){
 }
 function oddGame(){
   var me=G,body=$('#gbody'),TOTAL=secs(),sd=gseed('odd');
-  var level=dowTier(),bestLevel=level,k=0,score=0,found=0,wrong=0,run=0,penalty=0,missedThis=false,started=Date.now(),ended=false,cur=null,t0=0;
+  var level=me.mode==='chal'?me.chal.tier:dowTier(),bestLevel=level,k=0,score=0,found=0,wrong=0,run=0,penalty=0,missedThis=false,started=Date.now(),ended=false,cur=null,t0=0;
   body.innerHTML='<div class="tbar"><i id="oT"></i></div><div class="status" id="oS" aria-live="polite" style="font-size:20px">Find the odd one</div><div class="oddgrid" id="oG"></div>';
   var G2=$('#oG');
   function meta(){var g=$('#gMeta');g.textContent=score;g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}

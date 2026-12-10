@@ -37,11 +37,17 @@ Free to play, with 3 practice rounds a day. Scintil Pro is a one-time purchase f
 
 Scintil is for fun. It is not a medical product and does not measure intelligence.
 
-**What's New (1.0):** First release.
+**What's New (1.1):**
+New: Weekly trivia. Twelve questions from six topics, the same set for everyone each week, with a star for every topic you ace.
+New: Compare my scores. After a game you can see how you did against other players. It is anonymous and you can turn it off in Settings.
+New: Challenge a friend. Send a score to beat, and you both play the exact same round. Keep a running record against each friend.
+Also: a stray spark to catch each day, a faster Number sprint, and smaller fixes.
+
+(1.0: First release.)
 **Support URL:** https://aaryanm714.github.io/scintil-app/
 **Privacy Policy URL:** https://aaryanm714.github.io/scintil-app/privacy.html
 **Copyright:** 2026 Aaryan Maharaj
-**Version:** 1.0   **Bundle ID:** com.mahasoul.scintil
+**Version:** 1.1   **Bundle ID:** com.mahasoul.scintil
 
 ## Age rating questionnaire
 All "None": no violence, sexual content, profanity, horror, gambling, mature themes, medical info, contests. Unrestricted web access: No. Expected rating: 4+.
@@ -54,7 +60,7 @@ All "None": no violence, sexual content, profanity, horror, gambling, mature the
 Uses no encryption beyond what iOS provides: Yes (ITSAppUsesNonExemptEncryption = false already set).
 
 ## App Review notes
-No login is needed. Open the app and tap any game on Today. Everything is stored on the device. The Pro tab offers one non-consumable in-app purchase, Scintil Pro (com.mahasoul.scintil.pro, $2.99, one time), with a Restore purchases button. Use a sandbox account to test it. The daily reminder is optional and only schedules a local notification when turned on in Settings.
+No login is needed. Open the app and tap any game on Today. Progress, settings, study cards and friend records are stored on the device. New in 1.1: (1) Weekly trivia: 180 questions bundled in the app, nothing downloaded; weekly sets rotate from the bundled bank. (2) 'Compare my scores' (Settings, on by default, can be turned off): after a game the app sends only the game name, the day or week number and an integer score to https://scintil-api.pages.dev/api/board, which keeps an anonymous tally. No account, name or identifier is sent. (3) Challenge a friend: Share creates a text with a link to https://scintil-api.pages.dev/c/ and a code; the app also registers the scintil:// URL scheme. To test: finish any daily game, tap Challenge a friend, then paste the code under Today > 'Have a challenge code?'. Contact: mahar110@umn.edu. The Pro tab offers one non-consumable in-app purchase, Scintil Pro (com.mahasoul.scintil.pro, $2.99, one time), with a Restore purchases button. Use a sandbox account to test it. The daily reminder is optional and only schedules a local notification when turned on in Settings.
 
 ## Screenshots
 store/screenshots/*.png at 1290x2796 (6.9-inch iPhone). Upload to the 6.9" slot; App Store Connect scales them for smaller sizes.
