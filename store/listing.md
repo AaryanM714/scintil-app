@@ -47,7 +47,8 @@ Scintil is for fun. It is not a medical product and does not measure intelligenc
 All "None": no violence, sexual content, profanity, horror, gambling, mature themes, medical info, contests. Unrestricted web access: No. Expected rating: 4+.
 
 ## App Privacy (nutrition labels)
-Data not collected. (Revisit when AdMob is added: Identifiers and Usage Data for third-party advertising.)
+1.0: Data not collected.
+**1.1 (score comparison, on by default): change before submitting 1.1.** Data collected: Usage Data > Product Interaction (score and game name, no identifier). Not linked to the user. Not used for tracking. Purpose: App Functionality. Everything else stays 'not collected'. (Revisit when AdMob is added: Identifiers and Usage Data for third-party advertising.)
 
 ## Export compliance
 Uses no encryption beyond what iOS provides: Yes (ITSAppUsesNonExemptEncryption = false already set).
